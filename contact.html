@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://www.gstatic.com https://www.googletagmanager.com 'unsafe-inline'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://*.firebaseio.com https://*.googleapis.com https://www.gstatic.com;">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="X-XSS-Protection" content="1; mode=block">
+    <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - AURISTRA'26 – Symposium 2026</title>
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="stylesheet" href="assets/css/home.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Announcement Bar -->
+    <div class="announcement-bar alert-bar" id="announcementBar">
+        <div class="announcement-wrapper">
+            <div class="announcement-track">
+                <div class="announcement-content">
+                    <div class="announcement-item highlight">
+                        <span class="announcement-label alert-label">⚠️ Alert:</span>
+                        <span class="announcement-date alert-date">Registration Slots Filling Fast!</span>
+                        <span class="announcement-label alert-label">Symposium registration last date:</span>
+                        <span class="announcement-date alert-date deadline-date">March 20</span>
+                        <span class="announcement-label alert-label">Hackathon registration last date:</span>
+                        <span class="announcement-date alert-date deadline-date">March 16</span>
+                    </div>
+                </div>
+                <div class="announcement-content">
+                    <div class="announcement-item highlight">
+                        <span class="announcement-label alert-label">⚠️ Alert:</span>
+                        <span class="announcement-date alert-date">Registration Slots Filling Fast!</span>
+                        <span class="announcement-label alert-label">Symposium registration last date:</span>
+                        <span class="announcement-date alert-date deadline-date">March 20</span>
+                        <span class="announcement-label alert-label">Hackathon registration last date:</span>
+                        <span class="announcement-date alert-date deadline-date">March 16</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        .announcement-bar.alert-bar {
+            background: linear-gradient(135deg, #00d4ff 0%, #00b4a0 50%, #00d4ff 100%) !important;
+            position: fixed !important;
+            top: 0 !important;
+            left: 0 !important;
+            right: 0 !important;
+            z-index: 1001 !important;
+            padding: 6px 0 6px 0 !important;
+            min-height: auto !important;
+            overflow: hidden !important;
+        }
+        .announcement-wrapper {
+            overflow: hidden !important;
+            width: 100% !important;
+            display: block !important;
+        }
+        .announcement-track {
+            display: flex !important;
+            width: max-content !important;
+            animation: scroll-announcement 25s linear infinite !important;
+        }
+        .announcement-bar:hover .announcement-track {
+            animation-play-state: paused !important;
+        }
+        .announcement-content {
+            display: flex !important;
+            flex-shrink: 0 !important;
+            padding-right: 60px !important;
+        }
+        .announcement-item.highlight {
+            display: flex !important;
+            flex-wrap: nowrap !important;
+            align-items: center !important;
+            gap: 8px !important;
+            flex-shrink: 0 !important;
+        }
+        .alert-label {
+            color: rgba(10, 22, 40, 0.95) !important;
+            font-weight: 600 !important;
+            font-size: 0.85rem !important;
+        }
+        .alert-date {
+            background: rgba(10, 22, 40, 0.25) !important;
+            border-color: #00f0ff !important;
+            color: #0a1628 !important;
+            text-shadow: 0 0 10px rgba(0, 240, 255, 0.3) !important;
+            font-size: 0.85rem !important;
+            padding: 3px 10px !important;
+            flex-shrink: 0 !important;
+        }
+        .deadline-date {
+            background: rgba(10, 22, 40, 0.4) !important;
+            font-size: 0.95rem !important;
+            font-weight: 700 !important;
+            box-shadow: 0 0 15px rgba(0, 212, 255, 0.5), inset 0 0 10px rgba(0, 240, 255, 0.2) !important;
+            border: 1px solid #00f0ff !important;
+            color: #0a1628 !important;
+            text-shadow: 0 0 8px rgba(0, 240, 255, 0.5) !important;
+            animation: glow-pulse 2s ease-in-out infinite !important;
+        }
+        @keyframes glow-pulse {
+            0%, 100% { box-shadow: 0 0 15px rgba(0, 212, 255, 0.5), inset 0 0 10px rgba(0, 240, 255, 0.2); }
+            50% { box-shadow: 0 0 25px rgba(0, 212, 255, 0.8), inset 0 0 15px rgba(0, 240, 255, 0.4); }
+        }
+        @keyframes scroll-announcement {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .header { top: 36px !important; }
+        .hero { padding-top: calc(120px + var(--spacing-lg)) !important; }
+        @media (max-width: 768px) {
+            .announcement-bar.alert-bar { padding: 6px 0 6px 0 !important; }
+            .announcement-track { animation: scroll-announcement-mobile 10s linear infinite !important; }
+            .announcement-content { padding-right: 50px !important; width: max-content !important; }
+            .announcement-item.highlight { gap: 8px !important; flex-wrap: nowrap !important; white-space: nowrap !important; }
+            .alert-label { font-size: 0.75rem !important; font-weight: 600 !important; white-space: nowrap !important; }
+            .alert-date { font-size: 0.8rem !important; padding: 3px 8px !important; white-space: nowrap !important; }
+            .deadline-date { font-size: 0.85rem !important; font-weight: 700 !important; padding: 4px 10px !important; letter-spacing: 0.3px !important; white-space: nowrap !important; }
+            .header { top: 38px !important; }
+            .hero { padding-top: calc(100px + var(--spacing-md)) !important; }
+        }
+        @media (max-width: 480px) {
+            .announcement-bar.alert-bar { padding: 5px 0 5px 0 !important; }
+            .announcement-track { animation: scroll-announcement-mobile 12s linear infinite !important; }
+            .announcement-content { padding-right: 40px !important; width: max-content !important; }
+            .announcement-item.highlight { gap: 5px !important; flex-wrap: nowrap !important; white-space: nowrap !important; }
+            .alert-label { font-size: 0.65rem !important; font-weight: 600 !important; white-space: nowrap !important; }
+            .alert-date { font-size: 0.7rem !important; padding: 2px 6px !important; white-space: nowrap !important; }
+            .deadline-date { font-size: 0.75rem !important; font-weight: 700 !important; padding: 3px 8px !important; letter-spacing: 0.2px !important; display: inline-block !important; white-space: nowrap !important; }
+            .header { top: 36px !important; }
+            .hero { padding-top: calc(90px + var(--spacing-sm)) !important; }
+        }
+        @keyframes scroll-announcement-mobile {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+    </style>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-inner">
+            <a href="home.html" class="header-logo">
+                <span class="logo-text">AURISTRA'<span>26</span></span>
+            </a>
+            
+            <nav class="nav-menu" id="navMenu">
+                <a href="home.html" class="nav-link">Home</a>
+                <a href="events.html" class="nav-link">Events</a>
+                <a href="hackathon.html" class="nav-link">Hackathon</a>
+                <a href="schedule.html" class="nav-link">Schedule</a>
+                <a href="prizes.html" class="nav-link">Prizes</a>
+                <a href="facilities.html" class="nav-link">Facilities</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="contact.html" class="nav-link active">Contact</a>
+                <a href="registration.html" class="nav-link nav-cta">Register</a>
+            </nav>
+            
+            <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">March 24-26, 2026 • Takshashila University</div>
+            <h1 class="hero-title">Contact Us</h1>
+            <p class="hero-subtitle">Get in Touch with the AURISTRA'26 Team</p>
+<p class="hero-org">School of Computational Engineering and Faculty of Engineering and Technology</p>
+            
+
+            
+            <div class="hero-cta">
+                <a href="registration.html" class="btn btn-primary">
+                    Register Now
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                </a>
+                <a href="events.html" class="btn btn-secondary">View Events</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Staff Coordinators Section -->
+    <style>
+        /* Mobile responsive styles for staff coordinators */
+        @media (max-width: 768px) {
+            #staff-coordinators .highlights-grid {
+                grid-template-columns: 1fr;
+                padding: 0 var(--spacing-sm);
+            }
+            
+            #staff-coordinators .highlight-card {
+                padding: var(--spacing-md);
+            }
+            
+            #staff-coordinators .highlight-icon {
+                width: 50px;
+                height: 50px;
+            }
+            
+            #staff-coordinators .highlight-icon svg {
+                width: 24px;
+                height: 24px;
+            }
+            
+            #staff-coordinators h3 {
+                font-size: 1.1rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            #staff-coordinators .highlight-card {
+                padding: var(--spacing-sm);
+            }
+            
+            #staff-coordinators h3 {
+                font-size: 1rem;
+            }
+            
+            #staff-coordinators .highlight-card p {
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+    
+    <section class="section" id="staff-coordinators">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Head of the Department</h2>
+                <p class="section-subtitle"></p>
+            </div>
+            
+            <div class="highlights-grid">
+                <!-- Mrs. R. Srividya -->
+                <div class="highlight-card" style="border: 2px solid var(--accent-cyan); background: linear-gradient(135deg, rgba(0, 255, 255, 0.1) 0%, rgba(0, 0, 0, 0.3) 100%);">
+                    <div class="highlight-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                            <circle cx="12" cy="7" r="4"/>
+                        </svg>
+                    </div>
+                    <h3>Mrs. R. Srividya</h3>
+                    <p style="color: var(--accent-cyan); font-weight: 600;">Head of Department - CSE</p>
+                    <p>Faculty of Engineering and Technology
+                        School of Computational Engineering
+                    </p>
+                    <p>Takshashila University</p>
+                </div>
+                
+                <!-- Dr. M. Senthil -->
+                <div class="highlight-card" style="border: 2px solid var(--accent-cyan); background: linear-gradient(135deg, rgba(0, 255, 255, 0.1) 0%, rgba(0, 0, 0, 0.3) 100%);">
+                    <div class="highlight-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                            <circle cx="12" cy="7" r="4"/>
+                        </svg>
+                    </div>
+                    <h3>Dr. M. Senthil</h3>
+                    <p style="color: var(--accent-cyan); font-weight: 600;">Head of Department - AI & DS</p>
+                    <p>Faculty of Engineering and Technology
+                        School of Computational Engineering</p>
+                    <p>Takshashila University</p>
+                </div>
+                
+                <!-- Dr. R. Sathyajanaki -->
+                <div class="highlight-card" style="border: 2px solid var(--accent-cyan); background: linear-gradient(135deg, rgba(0, 255, 255, 0.1) 0%, rgba(0, 0, 0, 0.3) 100%);">
+                    <div class="highlight-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                            <circle cx="12" cy="7" r="4"/>
+                        </svg>
+                    </div>
+                    <h3>Dr. R. Sathyajanaki</h3>
+                    <p style="color: var(--accent-cyan); font-weight: 600;">Head of Department - AIML</p>
+                    <p>Faculty of Engineering and Technology
+                        School of Computational Engineering</p>
+                    <p>Takshashila University</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <style>
+        /* Mobile responsive styles for staff coordinators */
+        @media (max-width: 768px) {
+            #staff-coordinators .highlights-grid {
+                grid-template-columns: 1fr;
+                padding: 0 var(--spacing-sm);
+            }
+            
+            #staff-coordinators .highlight-card {
+                padding: var(--spacing-md);
+            }
+            
+            #staff-coordinators .highlight-icon {
+                width: 50px;
+                height: 50px;
+            }
+            
+            #staff-coordinators .highlight-icon svg {
+                width: 24px;
+                height: 24px;
+            }
+            
+            #staff-coordinators h3 {
+                font-size: 1.1rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            #staff-coordinators .highlight-card {
+                padding: var(--spacing-sm);
+            }
+            
+            #staff-coordinators h3 {
+                font-size: 1rem;
+            }
+            
+            #staff-coordinators .highlight-card p {
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+    
+    <section class="section" id="staff-coordinators">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Faculty Coordinators</h2>
+                <p class="section-subtitle"></p>
+            </div>
+            
+            <div class="highlights-grid">
+                <!-- Mr G. RAJA  -->
+                <div class="highlight-card" style="border: 2px solid var(--accent-cyan); background: linear-gradient(135deg, rgba(0, 255, 255, 0.1) 0%, rgba(0, 0, 0, 0.3) 100%);">
+                    <div class="highlight-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                            <circle cx="12" cy="7" r="4"/>
+                        </svg>
+                    </div>
+                    <h3> Mr G. RAJA </h3>
+                    <p style="color: var(--accent-cyan); font-weight: 600;">Assistant Professor - CSE</p>
+                    <p>Faculty of Engineering and Technology
+                        School of Computational Engineering
+                    </p>
+                    <p>Takshashila University</p>
+                </div>
+                
+                <!-- Mr K. PRASANNA KUMAR -->
+                <div class="highlight-card" style="border: 2px solid var(--accent-cyan); background: linear-gradient(135deg, rgba(0, 255, 255, 0.1) 0%, rgba(0, 0, 0, 0.3) 100%);">
+                    <div class="highlight-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                            <circle cx="12" cy="7" r="4"/>
+                        </svg>
+                    </div>
+                    <h3>Mr K. PRASANNA KUMAR</h3>
+                    <p style="color: var(--accent-cyan); font-weight: 600;">Assistant Professor - AIML</p>
+                    <p>Faculty of Engineering and Technology
+                        School of Computational Engineering</p>
+                    <p>Takshashila University</p>
+                </div>
+                
+                <!-- DR E . RANJITH  -->
+                <div class="highlight-card" style="border: 2px solid var(--accent-cyan); background: linear-gradient(135deg, rgba(0, 255, 255, 0.1) 0%, rgba(0, 0, 0, 0.3) 100%);">
+                    <div class="highlight-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                            <circle cx="12" cy="7" r="4"/>
+                        </svg>
+                    </div>
+                    <h3>DR E . RANJITH </h3>
+                    <p style="color: var(--accent-cyan); font-weight: 600;">Assistant Professor-AIDS</p>
+                    <p>Faculty of Engineering and Technology
+                        School of Computational Engineering</p>
+                    <p>Takshashila University</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Event Coordinators Section -->
+    <section class="section" id="coordinators">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Event Coordinators</h2>
+                <p class="section-subtitle">Contact our event-specific coordinators</p>
+            </div>
+            
+            <div class="highlights-grid">
+                <!-- Hackathon -->
+                <div class="highlight-card">
+                    <div class="highlight-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                        </svg>
+                    </div>
+                    <h3>Hackathon</h3>
+                    <p><strong>Purushothaman S</strong></p>
+                    <p style="color: var(--text-secondary); font-size: 0.9em;">(English & Tamil)</p>
+                    <p style="color: var(--accent-cyan);">9952197281</p>
+                    <p style="margin-top: 8px;"><strong>Brettlee</strong></p>
+                    <p style="color: var(--text-secondary); font-size: 0.9em;">(Telugu & English)</p>
+                    <p style="color: var(--accent-cyan);">9515658515</p>
+                </div>
+                
+                <!-- Image Prompt -->
+                <div class="highlight-card">
+                    <div class="highlight-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                            <circle cx="8.5" cy="8.5" r="1.5"/>
+                            <polyline points="21 15 16 10 5 21"/>
+                        </svg>
+                    </div>
+                    <h3>Image Prompting</h3>
+                    <p><strong>Gowtham V</strong></p>
+                    <p style="color: var(--text-secondary); font-size: 0.9em;">(English & Tamil)</p>
+                    <p style="color: var(--accent-cyan);">8098107324</p>
+                    <p style="margin-top: 8px;"><strong>C Akash</strong></p>
+                    <p style="color: var(--text-secondary); font-size: 0.9em;">(English & Tamil)</p>
+                    <p style="color: var(--accent-cyan);">8940981710</p>
+                </div>
+                
+                <!-- IPL Bidding -->
+                <div class="highlight-card">
+                    <div class="highlight-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                            <path d="M2 12h20"/>
+                        </svg>
+                    </div>
+                    <h3>IPL Bidding</h3>
+                    <p><strong>Sai Prabhas Reddy</strong></p>
+                    <p style="color: var(--text-secondary); font-size: 0.9em;">(Telugu & English)</p>
+                    <p style="color: var(--accent-cyan);">6303396568</p>
+                    <p style="margin-top: 8px;"><strong>Manjunath Reddy</strong></p>
+                    <p style="color: var(--text-secondary); font-size: 0.9em;">(English & Tamil)</p>
+                    <p style="color: var(--accent-cyan);">8074212886</p>
+                </div>
+                
+                <!-- Startup Idea -->
+                <div class="highlight-card">
+                    <div class="highlight-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5"/>
+                            <path d="M8.5 8.5v.01"/>
+                            <path d="M16 15.5v.01"/>
+                            <path d="M12 12v.01"/>
+                            <path d="M11 17v.01"/>
+                            <path d="M7 14v.01"/>
+                        </svg>
+                    </div>
+                    <h3>Startup Idea</h3>
+                    <p><strong>Moghith B K</strong></p>
+                    <p style="color: var(--text-secondary); font-size: 0.9em;">(English & Tamil)</p>
+                    <p style="color: var(--accent-cyan);">9003591669</p>
+                    <p style="margin-top: 8px;"><strong>Akshat M K</strong></p>
+                    <p style="color: var(--text-secondary); font-size: 0.9em;">(English & Tamil)</p>
+                    <p style="color: var(--accent-cyan);">8940981710</p>
+                </div>
+                
+                <!-- E-Sports -->
+                <div class="highlight-card">
+                    <div class="highlight-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="2" y="6" width="20" height="12" rx="2"/>
+                            <path d="M6 12h4"/>
+                            <path d="M14 12h4"/>
+                            <path d="M6 10v4"/>
+                            <path d="M18 10v4"/>
+                        </svg>
+                    </div>
+                    <h3>E-Sports</h3>
+                    <p><strong>L Vigneshwar</strong></p>
+                    <p style="color: var(--text-secondary); font-size: 0.9em;">(English & Tamil)</p>
+                    <p style="color: var(--accent-cyan);">7845822896</p>
+                    <p style="margin-top: 8px;"><strong>yasaswi</strong></p>
+                    <p style="color: var(--text-secondary); font-size: 0.9em;">(English & Tamil)</p>
+                    <p style="color: var(--accent-cyan);">9700065959</p>
+                </div>
+                
+                <!-- Debugging -->
+                <div class="highlight-card">
+                    <div class="highlight-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                            <path d="M9 12l2 2 4-4"/>
+                        </svg>
+                    </div>
+                    <h3>Debugging</h3>
+                    <p><strong>A Sushanth</strong></p>
+                    <p style="color: var(--text-secondary); font-size: 0.9em;">(Telugu & English)</p>
+                    <p style="color: var(--accent-cyan);">7013883084</p>
+                    <p style="margin-top: 8px;"><strong>Sitharthan G</strong></p>
+                    <p style="color: var(--text-secondary); font-size: 0.9em;">(English & Tamil)</p>
+                    <p style="color: var(--accent-cyan);">8015962812</p>
+                </div>
+                
+                <!-- Treasure Hunt -->
+                <div class="highlight-card">
+                    <div class="highlight-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                            <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+                            <line x1="12" y1="22.08" x2="12" y2="12"/>
+                        </svg>
+                    </div>
+                    <h3>Treasure Hunt</h3>
+                    <p><strong>M Manasa - Coordinator</strong></p>
+                    <p style="color: var(--text-secondary); font-size: 0.9em;">(Telugu & English)</p>
+                    <p style="margin-top: 8px;"><strong>Nandana</strong></p>
+                    <p style="color: var(--accent-cyan);">8590833698</p>
+                </div>
+                
+                <!-- Ideathon -->
+                <div class="highlight-card">
+                    <div class="highlight-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+                        </svg>
+                    </div>
+                    <h3>Ideathon</h3>
+                    <p><strong>Vidhushni</strong></p>
+                    <p style="color: var(--text-secondary); font-size: 0.9em;">(English & Tamil)</p>
+                    <p style="color: var(--accent-cyan);">7548859192</p>
+                </div>
+                
+                <!-- Blind the Algorithm -->
+                <div class="highlight-card">
+                    <div class="highlight-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                            <circle cx="12" cy="12" r="3"/>
+                            <path d="M3 3l18 18"/>
+                        </svg>
+                    </div>
+                    <h3>Blind the Algorithm</h3>
+                    <p><strong>D Suhitha - Coordinator</strong></p>
+                    <p style="color: var(--text-secondary); font-size: 0.9em;">(Telugu & English)</p>
+                    <p style="margin-top: 8px;"><strong>Sai Prabhas Reddy</strong></p>
+                    <p style="color: var(--accent-cyan);">6303396568</p>
+                </div>
+                
+                <!-- Web Promoting -->
+                <div class="highlight-card">
+                    <div class="highlight-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 19l7-7 3 3-7 7-3-3z"/>
+                            <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/>
+                            <path d="M2 2l7.586 7.586"/>
+                            <circle cx="11" cy="11" r="2"/>
+                        </svg>
+                    </div>
+                    <h3>Web Prompting</h3>
+                    <p><strong>Harani</strong></p>
+                    <p style="color: var(--text-secondary); font-size: 0.9em;">(Telugu & English)</p>
+                    <p style="color: var(--accent-cyan);">9014232099</p>
+                    <p style="margin-top: 8px;"><strong>Ganga Bhavani - Coordinator</strong></p>
+                    <p style="color: var(--text-secondary); font-size: 0.9em;">(Telugu & English)</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-section">
+                <h4>AURISTRA'26</h4>
+                <p>A National Level Technical Symposium</p>
+<p>School of Computational Engineering and Faculty of Engineering and Technology</p>
+                <p>Takshashila University</p>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <a href="events.html">Events</a>
+                <a href="schedule.html">Schedule</a>
+                <a href="registration.html">Registration</a>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Location</h4>
+                <p>Takshashila University</p>
+                <p>Tindivanam Taluk, Ongur</p>
+                <p>Tamil Nadu 604305</p>
+                <a href="https://www.google.com/maps/place/Takshashila+University,+Tindivanam+Taluk,+Ongur,+Tamil+Nadu+604305/data=!4m2!3m1!1s0x3a531501c8620677:0x57511cc958199077!17m2!4m1!1e3!18m1!1e1?utm_source=mstt_1&entry=gps&coh=192189&g_ep=CAESBjI2LjYuMRgAINeCAyqeASw5NDI2NzcyNyw5NDI5MjE5NSw5NDI5OTUzMiwxMDA3OTY0OTgsMTAwNzk3NzU3LDEwMDc5NjUzMSw5NDI4NDQ5MCw5NDI4MDU3Niw5NDIwNzM5NCw5NDIwNzUwNiw5NDIwODUwNiw5NDIxODY1Myw5NDIyOTgzOSw5NDI3NTE2OCw5NDI3OTYxOSwxMDA3OTE0ODMsMTAwNzk2MTkzQgJJTg%3D%3D&skid=2a5cadac-74b7-4f59-9ef6-1099f1d95212&g_st=aw%0A" target="_blank" rel="noopener noreferrer" class="maps-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                        <circle cx="12" cy="10" r="3"/>
+                    </svg>
+                    View on Google Maps
+                </a>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2026 AURISTRA Symposium. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Countdown Timer (only run if countdown elements exist)
+        const eventDate = new Date('March 24, 2026 10:00:00').getTime();
+        const daysEl = document.getElementById('days');
+        const hoursEl = document.getElementById('hours');
+        const minutesEl = document.getElementById('minutes');
+        const secondsEl = document.getElementById('seconds');
+        const countdownEl = document.getElementById('countdown');
+        
+        function updateCountdown() {
+            // Only proceed if countdown elements exist on this page
+            if (!daysEl || !hoursEl || !minutesEl || !secondsEl) return;
+            
+            const now = new Date().getTime();
+            const distance = eventDate - now;
+            
+            if (distance < 0) {
+                if (countdownEl) {
+                    countdownEl.innerHTML = '<p style="font-size: 1.5rem; color: var(--accent-cyan);">Event Started!</p>';
+                }
+                return;
+            }
+            
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+            
+            daysEl.textContent = days.toString().padStart(2, '0');
+            hoursEl.textContent = hours.toString().padStart(2, '0');
+            minutesEl.textContent = minutes.toString().padStart(2, '0');
+            secondsEl.textContent = seconds.toString().padStart(2, '0');
+        }
+        
+        // Only start countdown if elements exist
+        if (daysEl && hoursEl && minutesEl && secondsEl) {
+            setInterval(updateCountdown, 1000);
+            updateCountdown();
+        }
+        
+        // Mobile Menu Toggle
+        const mobileToggle = document.getElementById('mobileToggle');
+        const navMenu = document.getElementById('navMenu');
+        
+        mobileToggle.addEventListener('click', () => {
+            mobileToggle.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+        
+        // Close menu when clicking a link
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileToggle.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        });
+        
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('.header');
+            if (window.scrollY > 50) {
+                header.style.background = 'rgba(10, 22, 40, 0.98)';
+                header.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.3)';
+            } else {
+                header.style.background = 'rgba(10, 22, 40, 0.95)';
+                header.style.boxShadow = 'none';
+            }
+        });
+    </script>
+</body>
+</html>

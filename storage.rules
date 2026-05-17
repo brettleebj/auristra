@@ -1,0 +1,33 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Hackathon presentations - allow public read, allow public create
+    match /hackathon-presentations/{allPaths=**} {
+      allow read: if true;
+      allow write: if true;
+    }
+    
+    // Hackathon submissions - allow public read, allow public create
+    match /hackathon-submissions/{allPaths=**} {
+      allow read: if true;
+      allow write: if true;
+    }
+    
+    // Payment screenshots - allow public read, allow public create
+    match /payment-screenshots/{allPaths=**} {
+      allow read: if true;
+      allow write: if true;
+    }
+    
+    // PPT submissions for hackathon - allow public read, allow public create
+    match /ppt_submissions/{allPaths=**} {
+      allow read: if true;
+      allow write: if true;
+    }
+    
+    // Default deny all other paths
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

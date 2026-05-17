@@ -1,0 +1,40 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Allow public read access to registration collections for admin dashboard
+    // Allow public create for registration forms (no authentication required)
+    
+    // Hackathon registrations - allow public read for admin, public create for registration
+    match /hackathon_registrations/{registrationId} {
+      allow read: if true;
+      allow create: if true;
+      allow update, delete: if true;
+    }
+    
+    // Symposium registrations - allow public read for admin, public create for registration
+    match /symposium_registrations/{registrationId} {
+      allow read: if true;
+      allow create: if true;
+      allow update, delete: if true;
+    }
+    
+    // Hackathon submissions - allow public read for admin, public create for submission
+    match /hackathon_submissions/{submissionId} {
+      allow read: if true;
+      allow create: if true;
+      allow update, delete: if true;
+    }
+    
+    // Esports registrations - allow public read for admin, public create for registration
+    match /esports_registrations/{registrationId} {
+      allow read: if true;
+      allow create: if true;
+      allow update, delete: if true;
+    }
+    
+    // Default deny all other collections
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

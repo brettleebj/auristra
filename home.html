@@ -1,0 +1,623 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://www.gstatic.com https://www.googletagmanager.com 'unsafe-inline'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://*.firebaseio.com https://*.googleapis.com https://www.gstatic.com;">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="X-XSS-Protection" content="1; mode=block">
+    <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURISTRA– Symposium</title>
+    <link rel="icon" type="image/png" href="logo.png">
+<link rel="stylesheet" href="assets/css/home.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Three.js for 3D animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    
+</head>
+<body>
+    <!-- Announcement Bar -->
+    <div class="announcement-bar alert-bar" id="announcementBar">
+        <div class="announcement-wrapper">
+            <div class="announcement-track">
+                <!-- Original Content -->
+                <div class="announcement-content">
+                    <div class="announcement-item highlight">
+                        <span class="announcement-label alert-label">⚠️ Alert:</span>
+                        <span class="announcement-date alert-date">Registration Slots Filling Fast!</span>
+                        <span class="announcement-label alert-label">Symposium registration last date:</span>
+                        <span class="announcement-date alert-date deadline-date">March 20</span>
+                        <span class="announcement-label alert-label">Hackathon registration last date:</span>
+                        <span class="announcement-date alert-date deadline-date">CLOSED</span>
+                    </div>
+                </div>
+                <!-- Duplicated Content for seamless scrolling -->
+                <div class="announcement-content">
+                    <div class="announcement-item highlight">
+                        <span class="announcement-label alert-label">⚠️ Alert:</span>
+                        <span class="announcement-date alert-date">Registration Slots Filling Fast!</span>
+                        <span class="announcement-label alert-label">Symposium registration last date:</span>
+                        <span class="announcement-date alert-date deadline-date">March 20</span>
+                        <span class="announcement-label alert-label">Hackathon registration last date:</span>
+                        <span class="announcement-date alert-date deadline-date">CLOSE</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        /* Announcement Bar Styles - Cyan/Teal Theme (Sync with Website) - Fixed Position */
+        .announcement-bar.alert-bar {
+            background: linear-gradient(135deg, #00d4ff 0%, #00b4a0 50%, #00d4ff 100%) !important;
+            position: fixed !important;
+            top: 0 !important;
+            left: 0 !important;
+            right: 0 !important;
+            z-index: 1001 !important;
+            padding: 6px 0 6px 0 !important;
+            min-height: auto !important;
+            overflow: hidden !important;
+        }
+        
+        .announcement-bar.alert-bar::before {
+            background: linear-gradient(90deg, #00f0ff, #00d4ff, #00b4a0, #00f0ff) !important;
+            background-size: 300% 100% !important;
+        }
+        
+        /* Wrapper for proper overflow handling */
+        .announcement-wrapper {
+            overflow: hidden !important;
+            width: 100% !important;
+            display: block !important;
+        }
+        
+        /* Track container for scrolling */
+        .announcement-track {
+            display: flex !important;
+            width: max-content !important;
+            animation: scroll-announcement 25s linear infinite !important;
+        }
+        
+        /* Pause on hover for readability */
+        .announcement-bar:hover .announcement-track {
+            animation-play-state: paused !important;
+        }
+        
+        .announcement-content {
+            display: flex !important;
+            flex-shrink: 0 !important;
+            padding-right: 60px !important;
+        }
+        
+        .announcement-item.highlight {
+            display: flex !important;
+            flex-wrap: nowrap !important;
+            align-items: center !important;
+            gap: 8px !important;
+            flex-shrink: 0 !important;
+        }
+        
+        .alert-label {
+            color: rgba(10, 22, 40, 0.95) !important;
+            font-weight: 600 !important;
+            font-size: 0.85rem !important;
+        }
+        
+        .alert-date {
+            background: rgba(10, 22, 40, 0.25) !important;
+            border-color: #00f0ff !important;
+            color: #0a1628 !important;
+            text-shadow: 0 0 10px rgba(0, 240, 255, 0.3) !important;
+            font-size: 0.85rem !important;
+            padding: 3px 10px !important;
+            flex-shrink: 0 !important;
+        }
+        
+        .deadline-date {
+            background: rgba(10, 22, 40, 0.4) !important;
+            font-size: 0.95rem !important;
+            font-weight: 700 !important;
+            box-shadow: 0 0 15px rgba(0, 212, 255, 0.5), inset 0 0 10px rgba(0, 240, 255, 0.2) !important;
+            border: 1px solid #00f0ff !important;
+            color: #0a1628 !important;
+            text-shadow: 0 0 8px rgba(0, 240, 255, 0.5) !important;
+            animation: glow-pulse 2s ease-in-out infinite !important;
+        }
+        
+        @keyframes glow-pulse {
+            0%, 100% {
+                box-shadow: 0 0 15px rgba(0, 212, 255, 0.5), inset 0 0 10px rgba(0, 240, 255, 0.2);
+            }
+            50% {
+                box-shadow: 0 0 25px rgba(0, 212, 255, 0.8), inset 0 0 15px rgba(0, 240, 255, 0.4);
+            }
+        }
+        
+        /* Keyframes for smooth continuous scroll */
+        @keyframes scroll-announcement {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                /* Move by -50% of the track width (which includes both content copies) */
+                transform: translateX(-50%);
+            }
+        }
+        
+        /* Header adjustment when announcement bar is visible - account for fixed bar */
+        .header {
+            top: 36px !important;
+        }
+        
+        /* Hero section adjustment */
+        .hero {
+            padding-top: calc(120px + var(--spacing-lg)) !important;
+        }
+        
+        @media (max-width: 768px) {
+            .announcement-bar.alert-bar {
+                padding: 6px 0 6px 0 !important;
+            }
+            
+            .announcement-track {
+                animation: scroll-announcement-mobile 10s linear infinite !important;
+            }
+            
+            .announcement-content {
+                padding-right: 50px !important;
+                width: max-content !important;
+            }
+            
+            .announcement-item.highlight {
+                gap: 8px !important;
+                flex-wrap: nowrap !important;
+                white-space: nowrap !important;
+            }
+            
+            /* Mobile: Make Last Registration more prominent */
+            .alert-label {
+                font-size: 0.75rem !important;
+                font-weight: 600 !important;
+                white-space: nowrap !important;
+            }
+            
+            .alert-date {
+                font-size: 0.8rem !important;
+                padding: 3px 8px !important;
+                white-space: nowrap !important;
+            }
+            
+            /* Enhanced deadline date styling for mobile - more prominent */
+            .deadline-date {
+                font-size: 0.85rem !important;
+                font-weight: 700 !important;
+                padding: 4px 10px !important;
+                letter-spacing: 0.3px !important;
+                white-space: nowrap !important;
+            }
+            
+            .header {
+                top: 38px !important;
+            }
+            
+            .hero {
+                padding-top: calc(100px + var(--spacing-md)) !important;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .announcement-bar.alert-bar {
+                padding: 5px 0 5px 0 !important;
+            }
+            
+            .announcement-track {
+                animation: scroll-announcement-mobile 12s linear infinite !important;
+            }
+            
+            .announcement-content {
+                padding-right: 40px !important;
+                width: max-content !important;
+            }
+            
+            /* Mobile small: Keep content in single line */
+            .announcement-item.highlight {
+                gap: 5px !important;
+                flex-wrap: nowrap !important;
+                white-space: nowrap !important;
+            }
+            
+            .alert-label {
+                font-size: 0.65rem !important;
+                font-weight: 600 !important;
+                white-space: nowrap !important;
+            }
+            
+            .alert-date {
+                font-size: 0.7rem !important;
+                padding: 2px 6px !important;
+                white-space: nowrap !important;
+            }
+            
+            /* Enhanced deadline date styling for small mobile */
+            .deadline-date {
+                font-size: 0.75rem !important;
+                font-weight: 700 !important;
+                padding: 3px 8px !important;
+                letter-spacing: 0.2px !important;
+                display: inline-block !important;
+                white-space: nowrap !important;
+            }
+            
+            .header {
+                top: 36px !important;
+            }
+            
+            .hero {
+                padding-top: calc(90px + var(--spacing-sm)) !important;
+            }
+        }
+        
+        /* Keyframes for mobile scroll - slower to show all content */
+        @keyframes scroll-announcement-mobile {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+    </style>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-inner">
+            <a href="home.html" class="header-logo">
+                <span class="logo-text">AURISTRA'<span>26</span></span>
+            </a>
+            
+            <nav class="nav-menu" id="navMenu">
+                <a href="home.html" class="nav-link active">Home</a>
+                <a href="events.html" class="nav-link">Events</a>
+                <a href="hackathon.html" class="nav-link">Hackathon</a>
+                <a href="schedule.html" class="nav-link">Schedule</a>
+                <a href="prizes.html" class="nav-link">Prizes</a>
+                <a href="facilities.html" class="nav-link">Facilities</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+                <a href="registration.html" class="nav-link nav-cta">Register</a>
+            </nav>
+            
+            <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+<div class="hero-badge">March 24-26, 2026 • Takshashila University</div>
+            
+            <h1 class="hero-title">AURISTRA'<span class="year-white">26</span></h1>
+            <p class="hero-subtitle">Hackathon and Symposium</p>
+            <p class="hero-org">School of Computational Engineering and Faculty of Engineering and Technology</p>
+            
+            <!-- Countdown Timer -->
+            <div class="countdown-wrapper">
+                <p class="countdown-label">Event Starts In</p>
+                <div class="countdown" id="countdown">
+                    <div class="countdown-item">
+                        <div class="countdown-value" id="days">00</div>
+                        <div class="countdown-unit">Days</div>
+                    </div>
+                    <div class="countdown-item">
+                        <div class="countdown-value" id="hours">00</div>
+                        <div class="countdown-unit">Hours</div>
+                    </div>
+                    <div class="countdown-item">
+                        <div class="countdown-value" id="minutes">00</div>
+                        <div class="countdown-unit">Minutes</div>
+                    </div>
+                    <div class="countdown-item">
+                        <div class="countdown-value" id="seconds">00</div>
+                        <div class="countdown-unit">Seconds</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- CTA Buttons -->
+            <div class="hero-cta">
+                <a href="registration.html" class="btn btn-primary btn-3d">
+                    <span class="btn-text">Register Now</span>
+                    <span class="btn-glow"></span>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                </a>
+                <a href="hackathon.html" class="btn btn-secondary btn-3d-secondary">
+                    <span class="btn-text">Hackathon Details</span>
+                </a>
+                <a href="events.html" class="btn btn-secondary btn-3d-secondary">
+                    <span class="btn-text">Explore Events</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section about" id="about">
+        <div class="container">
+            <div class="section-header reveal-on-scroll">
+                <h2 class="section-title">About the Symposium</h2>
+            </div>
+            <div class="about-content">
+                <p class="about-text reveal-on-scroll">
+                    The Symposium 2026 at Takshashila University is designed to bring together students, innovators, and professionals for a vibrant exchange of ideas and skills. The event features technical, non-technical, and cultural activities, ensuring a holistic experience for all participants.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hackathon Promo Section -->
+    <section class="section hackathon-promo" id="hackathon-promo">
+        <div class="container">
+            <div class="promo-card">
+                <div class="promo-content">
+                    <div class="promo-badge">Featured Event</div>
+                    <h2 class="promo-title">48 Hours Hackathon</h2>
+                    <p class="promo-description">Push your limits in the ultimate coding marathon. 50 teams, 3 members each, 48 hours of innovation. Build something extraordinary.</p>
+                    <div class="promo-cta">
+                        <a href="hackathon.html" class="btn btn-primary">
+                            <span>View Hackathon Details</span>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M5 12h14M12 5l7 7-7 7"/>
+                            </svg>
+                        </a>
+                        <a href="events.html" class="btn btn-secondary">
+                            <span>Check All Events</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="promo-visual">
+                    <div class="promo-icon">
+                        <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal -->
+    <div id="modal" class="modal" style="display: none; position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.8); backdrop-filter: blur(5px);">
+        <div class="modal-content" style="background: var(--background-card); margin: 15% auto; padding: 40px; border: 1px solid var(--border-color); border-radius: 16px; width: 80%; max-width: 600px; color: var(--text-primary); text-align: center; position: relative;">
+            <span class="close" onclick="closeModal()" style="position: absolute; top: 15px; right: 20px; color: var(--accent-cyan); font-size: 28px; font-weight: bold; cursor: pointer;">&times;</span>
+            <h2 id="modal-title" style="color: var(--accent-cyan); margin-bottom: 20px;"></h2>
+            <div id="modal-details" style="color: var(--text-secondary); line-height: 1.8; text-align: left;"></div>
+        </div>
+    </div>
+
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-section">
+                <h4>AURISTRA</h4>
+                <p>A National Level Technical Symposium</p>
+                <p>School of Computational Engineering and Faculty of Engineering and Technology</p>
+                <p>Takshashila University</p>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <a href="events.html">Events</a>
+                <a href="schedule.html">Schedule</a>
+                <a href="registration.html">Registration</a>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Location</h4>
+                <p>Takshashila University</p>
+                <p>Tindivanam Taluk, Ongur</p>
+                <p>Tamil Nadu 604305</p>
+                <a href="https://www.google.com/maps/place/Takshashila+University,+Tindivanam+Taluk,+Ongur,+Tamil+Nadu+604305/data=!4m2!3m1!1s0x3a531501c8620677:0x57511cc958199077!17m2!4m1!1e3!18m1!1e1?utm_source=mstt_1&entry=gps&coh=192189&g_ep=CAESBjI2LjYuMRgAINeCAyqeASw5NDI2NzcyNyw5NDI5MjE5NSw5NDI5OTUzMiwxMDA3OTY0OTgsMTAwNzk3NzU3LDEwMDc5NjUzMSw5NDI4NDQ5MCw5NDI4MDU3Niw5NDIwNzM5NCw5NDIwNzUwNiw5NDIwODUwNiw5NDIxODY1Myw5NDIyOTgzOSw5NDI3NTE2OCw5NDI3OTYxOSwxMDA3OTE0ODMsMTAwNzk2MTkzQgJJTg%3D%3D&skid=2a5cadac-74b7-4f59-9ef6-1099f1d95212&g_st=aw%0A" target="_blank" rel="noopener noreferrer" class="maps-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                        <circle cx="12" cy="10" r="3"/>
+                    </svg>
+                    View on Google Maps
+                </a>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; AURISTRA Symposium. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Enhanced Countdown Timer with 3D effect (only run if countdown elements exist)
+        const eventDate = new Date('March 24, 2026 10:00:00').getTime();
+        const daysEl = document.getElementById('days');
+        const hoursEl = document.getElementById('hours');
+        const minutesEl = document.getElementById('minutes');
+        const secondsEl = document.getElementById('seconds');
+        const countdownEl = document.getElementById('countdown');
+        
+        function updateCountdown() {
+            // Only proceed if countdown elements exist on this page
+            if (!daysEl || !hoursEl || !minutesEl || !secondsEl) return;
+            
+            const now = new Date().getTime();
+            const distance = eventDate - now;
+            
+            if (distance < 0) {
+                if (countdownEl) {
+                    countdownEl.innerHTML = '<p style="font-size: 1.5rem; color: var(--accent-cyan);">Event Started!</p>';
+                }
+                return;
+            }
+            
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+            
+            daysEl.textContent = days.toString().padStart(2, '0');
+            hoursEl.textContent = hours.toString().padStart(2, '0');
+            minutesEl.textContent = minutes.toString().padStart(2, '0');
+            secondsEl.textContent = seconds.toString().padStart(2, '0');
+        }
+        
+        // Only start countdown if elements exist
+        if (daysEl && hoursEl && minutesEl && secondsEl) {
+            setInterval(updateCountdown, 1000);
+            updateCountdown();
+        }
+        
+        // Mobile Menu Toggle
+        const mobileToggle = document.getElementById('mobileToggle');
+        const navMenu = document.getElementById('navMenu');
+        
+        mobileToggle.addEventListener('click', () => {
+            mobileToggle.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+        
+        // Close menu when clicking a link
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileToggle.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        });
+        
+        // Header scroll effect - Hide on scroll down, show on scroll up
+        let ticking = false;
+        let lastScrollY = 0;
+        let headerHideThreshold = 10; // Minimum scroll to trigger hide/show
+        let scrollDirection = 'up';
+        
+        function updateHeader() {
+            const header = document.querySelector('.header');
+            const scrollY = window.scrollY;
+            const scrollDiff = scrollY - lastScrollY;
+            
+            // Determine scroll direction
+            if (scrollDiff > headerHideThreshold) {
+                scrollDirection = 'down';
+            } else if (scrollDiff < -headerHideThreshold) {
+                scrollDirection = 'up';
+            }
+            
+            // Hide header when scrolling down, show when scrolling up
+            if (scrollY > 50) {
+                if (scrollDirection === 'down' && scrollY > 100) {
+                    header.classList.add('hide');
+                    header.classList.remove('show');
+                } else if (scrollDirection === 'up') {
+                    header.classList.remove('hide');
+                    header.classList.add('show');
+                }
+                header.style.background = 'rgba(10, 22, 40, 0.98)';
+                header.style.boxShadow = '0 2px 20px rgba(0, 212, 255, 0.2)';
+            } else {
+                header.classList.remove('hide');
+                header.classList.add('show');
+                header.style.background = 'rgba(10, 22, 40, 0.95)';
+                header.style.boxShadow = 'none';
+            }
+            
+            lastScrollY = scrollY;
+            ticking = false;
+        }
+        
+        window.addEventListener('scroll', () => {
+            if (!ticking) {
+                requestAnimationFrame(updateHeader);
+                ticking = true;
+            }
+        }, { passive: true }); // OPTIMIZED: Passive listener for better scroll performance
+        
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        // Enhanced 3D Card Tilt Effect - OPTIMIZED: Reduced sensitivity, disabled on mobile
+        const isTouchDevice = window.matchMedia('(pointer: coarse)').matches;
+        
+        if (!isTouchDevice) {
+            document.querySelectorAll('.card-3d, .card-3d-hackathon').forEach(card => {
+                card.addEventListener('mousemove', handleCardTilt, { passive: true });
+                card.addEventListener('mouseleave', resetCardTilt, { passive: true });
+                card.addEventListener('mouseenter', handleCardEnter, { passive: true });
+                // OPTIMIZED: Add will-change for better performance
+                card.style.willChange = 'transform';
+            });
+        }
+
+        function handleCardTilt(e) {
+            const card = e.currentTarget;
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+            // OPTIMIZED: Reduced rotation sensitivity for better performance
+            const rotateX = ((y - centerY) / centerY) * -5;
+            const rotateY = ((x - centerX) / centerX) * 5;
+
+            card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.01)`;
+            card.style.transition = 'transform 0.15s ease-out';
+        }
+
+        function resetCardTilt(e) {
+            const card = e.currentTarget;
+            card.style.transform = '';
+            card.style.transition = 'transform 0.2s ease-out';
+            // OPTIMIZED: Remove will-change after animation
+            card.style.willChange = 'auto';
+        }
+
+        function handleCardEnter(e) {
+            const card = e.currentTarget;
+            card.style.boxShadow = '0 15px 30px rgba(0, 212, 255, 0.2)';
+            card.style.willChange = 'transform';
+        }
+        
+        // Scroll reveal animation - OPTIMIZED: Faster, stops observing after reveal
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('revealed');
+                    // OPTIMIZED: Stop observing after animation to save resources
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { 
+            threshold: 0.05,
+            rootMargin: '0px 0px -50px 0px'
+        });
+        
+        document.querySelectorAll('.reveal-on-scroll').forEach(el => {
+            el.style.willChange = 'opacity, transform';
+            revealObserver.observe(el);
+        });
+    </script>
+    <script src="assets/js/3d-animations.js"></script>
+</body>
+</html>

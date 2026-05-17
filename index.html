@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self';
+    script-src 'self' 'https://cdnjs.cloudflare.com' 'https://www.gstatic.com' 'https://www.googletagmanager.com' 'unsafe-inline' 'unsafe-eval';
+    style-src 'self' 'https://fonts.googleapis.com' 'unsafe-inline';
+    font-src 'self' 'https://fonts.gstatic.com';
+    img-src 'self' data: https:;
+    connect-src 'self' 'https://*.firebaseio.com' 'https://*.googleapis.com' 'https://www.gstatic.com';">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="X-XSS-Protection" content="1; mode=block">
+    <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
+    <title>AURISTRA'26 - Loading...</title>
+    <script>
+        // Redirect to splash screen after page loads to ensure smooth transition
+        window.addEventListener('load', function() {
+            // Small delay to show the loading message briefly
+            setTimeout(function() {
+                window.location.href = 'splash.html';
+            }, 100);
+        });
+    </script>
+</head>
+<body style="background: #0a1628; color: #00d4ff; font-family: 'Segoe UI', sans-serif; display: flex; align-items: center; justify-content: center; min-height: 100vh; margin: 0;">
+    <div style="text-align: center;">
+        <h1 style="font-size: 2rem; margin-bottom: 1rem;">AURISTRA'26</h1>
+        <p>Loading splash screen...</p>
+        <p style="margin-top: 1rem; font-size: 0.9rem;">If not redirected, <a href="splash.html" style="color: #00d4ff;">click here</a></p>
+    </div>
+</body>
+</html>

@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+        <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://www.gstatic.com https://www.googletagmanager.com 'unsafe-inline'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://*.firebaseio.com https://*.googleapis.com https://www.gstatic.com https://firebasestorage.googleapis.com https://www.google-analytics.com https://chat.whatsapp.com;">
+        <meta http-equiv="X-Content-Type-Options" content="nosniff">
+        <meta http-equiv="X-XSS-Protection" content="1; mode=block">
+        <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Registration - AURISTRA'26 – Symposium 2026</title>
+        <link rel="icon" type="image/png" href="logo.png">
+        <link rel="stylesheet" href="assets/css/home.css">
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+        <style>
+            .form-group { margin-bottom: 25px; }
+            .form-group label { display: block; margin-bottom: 8px; color: var(--accent-cyan); font-weight: 600; font-size: 0.95rem; }
+            .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 14px 18px; border: 2px solid var(--border-color); border-radius: 10px; background: var(--background-card); color: var(--text-primary); font-size: 16px; transition: all var(--transition-normal); font-family: var(--font-primary); }
+            .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: var(--accent-cyan); box-shadow: 0 0 20px rgba(0, 212, 255, 0.2); background: rgba(255, 255, 255, 0.08); }
+            .checkbox-group { display: flex; flex-wrap: wrap; gap: 15px; margin-bottom: 25px; }
+            .checkbox-item { display: flex; align-items: center; flex: 1; min-width: 200px; background: var(--background-card); border: 1px solid var(--border-color); border-radius: 10px; padding: 12px 15px; transition: all var(--transition-normal); cursor: pointer; }
+            .checkbox-item:hover { border-color: var(--accent-cyan); background: rgba(0, 212, 255, 0.05); }
+            .checkbox-item input[type="checkbox"] { margin-right: 12px; width: 18px; height: 18px; accent-color: var(--accent-cyan); }
+            .checkbox-item label { margin: 0; font-weight: normal; cursor: pointer; color: var(--text-primary); font-size: 0.9rem; }
+            .fees-info { background: linear-gradient(135deg, rgba(0, 212, 255, 0.1), rgba(0, 180, 160, 0.1)); padding: 25px; border-radius: 16px; margin-bottom: 30px; border: 1px solid var(--border-color); }
+            .fees-info h3 { color: var(--accent-cyan); margin-top: 0; margin-bottom: 15px; font-size: 1.2rem; }
+            .fees-info p { margin: 8px 0; color: var(--text-secondary); }
+            .fees-info .fee-amount { color: var(--accent-cyan); font-weight: 600; font-size: 1.1rem; }
+            .success-message { display: none; text-align: center; padding: 40px; background: linear-gradient(135deg, rgba(0, 212, 255, 0.1), rgba(0, 180, 160, 0.1)); border-radius: 16px; border: 1px solid var(--accent-cyan); animation: fadeIn 0.5s ease-in-out; }
+            .success-message h3 { color: var(--accent-cyan); font-size: 1.8rem; margin-bottom: 15px; }
+            .success-message p { color: var(--text-secondary); font-size: 1.1rem; }
+            .event-info { background: linear-gradient(135deg, rgba(0, 212, 255, 0.1), rgba(0, 180, 160, 0.1)); padding: 25px; border-radius: 16px; margin-bottom: 30px; border: 1px solid var(--border-color); }
+            .event-info h3 { color: var(--accent-cyan); margin-top: 0; margin-bottom: 15px; font-size: 1.2rem; }
+            .event-info ul { margin: 0; padding-left: 20px; }
+            .event-info li { color: var(--text-secondary); margin-bottom: 8px; }
+            .upload-section { background: rgba(255, 255, 255, 0.05); padding: 25px; border-radius: 16px; margin-bottom: 30px; border: 1px solid var(--border-color); }
+            .upload-section h4 { color: var(--accent-cyan); margin-top: 0; margin-bottom: 20px; font-size: 1.1rem; }
+            .registration-card { background: var(--background-card); border-radius: 16px; padding: 30px; margin-bottom: 40px; border: 1px solid var(--border-color); }
+            .event-toggle { display: flex; justify-content: center; gap: 20px; margin-bottom: 40px; }
+            .event-toggle .btn { padding: 12px 30px; border-radius: 25px; font-weight: 600; transition: all var(--transition-normal); }
+            .event-toggle .btn.active { background: var(--accent-cyan); color: var(--background-dark); }
+            .hackathon-closed {
+                opacity: 0.6 !important;
+                cursor: not-allowed !important;
+                position: relative;
+                background: rgba(255, 107, 107, 0.2) !important;
+                border-color: #ff6b6b !important;
+                color: #ff6b6b !important;
+            }
+            .hackathon-closed .closed-badge {
+                background: #ff6b6b;
+                color: white;
+                padding: 4px 8px;
+                border-radius: 12px;
+                font-size: 0.75rem;
+                font-weight: 600;
+                margin-left: 8px;
+            }
+.hackathon-closed:hover {
+                transform: none !important;
+            }
+
+            .esports-closed {
+                opacity: 0.6 !important;
+                cursor: not-allowed !important;
+                position: relative;
+                background: rgba(255, 107, 107, 0.2) !important;
+                border-color: #ff6b6b !important;
+                color: #ff6b6b !important;
+            }
+            .esports-closed .closed-badge {
+                background: #ff6b6b;
+                color: white;
+                padding: 4px 8px;
+                border-radius: 12px;
+                font-size: 0.75rem;
+                font-weight: 600;
+                margin-left: 8px;
+            }
+            .esports-closed:hover {
+                transform: none !important;
+            }
+            #esportsStep2, #esportsStep3 { 
+                display: none !important; 
+            }
+            /* Symposium registration now uses Google Forms */
+            @keyframes pulse {
+                0%, 100% { opacity: 1; transform: scale(1); }
+                50% { opacity: 0.7; transform: scale(1.05); }
+            }
+            .event-selection { display: flex; flex-direction: column; gap: 30px; margin-bottom: 30px; }
+            .event-category { background: rgba(255, 255, 255, 0.05); border-radius: 16px; padding: 20px; border: 1px solid var(--border-color); }
+            .symposium-step { display: none; }
+            .symposium-step.active { display: block; }
+
+            .download-section { margin-top: 30px; text-align: center; }
+            .download-section h4 { color: var(--accent-cyan); margin-bottom: 15px; }
+            .download-section .btn { margin: 0 10px; }
+            @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+            .hero { min-height: 60vh; padding: calc(80px + var(--spacing-sm)) var(--spacing-md) var(--spacing-sm); }
+            @media (max-width: 768px) { .hero { min-height: 50vh; padding: calc(70px + var(--spacing-sm)) var(--spacing-sm) var(--spacing-sm); } .hero-badge { font-size: 0.75rem; padding: 6px 12px; } .hero-title { font-size: 1.8rem; } .hero-subtitle { font-size: 1rem; } .section { padding: var(--spacing-lg) var(--spacing-sm); } .registration-card { padding: var(--spacing-md); margin-bottom: var(--spacing-lg); border-radius: var(--radius-md); } .form-group { margin-bottom: 15px; } .form-group label { font-size: 0.9rem; margin-bottom: 6px; } .form-group input, .form-group select, .form-group textarea { padding: 12px 14px; font-size: 16px; min-height: 48px; } .checkbox-group { flex-direction: column; gap: 10px; } .checkbox-item { flex: none; min-width: 100%; padding: 12px 14px; min-height: 48px; } .checkbox-item input[type="checkbox"] { width: 22px; height: 22px; margin-right: 10px; } .checkbox-item label { font-size: 0.95rem; } .event-category { padding: var(--spacing-md); } .event-category h4 { font-size: 1rem; } .event-info { padding: var(--spacing-md); } .event-info h3 { font-size: 1.1rem; } .event-info li { font-size: 0.9rem; } .fees-info { padding: var(--spacing-md); } .fees-info h3 { font-size: 1.1rem; } .upload-section { padding: var(--spacing-md); } .upload-section h4 { font-size: 1rem; } .btn { min-height: 48px; padding: 14px 20px; font-size: 0.95rem; width: 100%; justify-content: center; } .download-section .btn { margin: 5px 0; width: 100%; } .event-toggle { flex-direction: column; gap: var(--spacing-sm); } .success-message { padding: var(--spacing-lg); } .success-message h3 { font-size: 1.4rem; } .important-dates-section { padding: var(--spacing-md); } .dates-grid { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; } .date-item { flex: 0 0 calc(50% - 10px); min-width: 120px; padding: 10px; } .section-title { font-size: 1.5rem; } .section-subtitle { font-size: 0.9rem; } .container { padding: 0 var(--spacing-sm); } .event-selection { gap: var(--spacing-md); } }
+            @media (max-width: 480px) { .hero { min-height: 45vh; padding: calc(60px + var(--spacing-xs)) var(--spacing-xs) var(--spacing-xs); } .hero-badge { font-size: 0.7rem; padding: 5px 10px; } .hero-title { font-size: 1.5rem; } .hero-subtitle { font-size: 0.95rem; } .hero-org { font-size: 0.85rem; } .section { padding: var(--spacing-md) var(--spacing-xs); } .registration-card { padding: var(--spacing-sm); margin-bottom: var(--spacing-md); border-radius: var(--radius-sm); } .form-group { margin-bottom: 12px; } .form-group input, .form-group select, .form-group textarea { padding: 10px 12px; font-size: 14px; } .form-group label { font-size: 0.85rem; } .checkbox-item { padding: 10px 12px; min-height: 44px; } .checkbox-item input[type="checkbox"] { width: 20px; height: 20px; } .checkbox-item label { font-size: 0.9rem; } .event-category { padding: var(--spacing-sm); } .event-info { padding: var(--spacing-sm); } .event-info h3 { font-size: 1rem; } .event-info li { font-size: 0.85rem; } .fees-info { padding: var(--spacing-sm); } .fees-info h3 { font-size: 1rem; } .upload-section { padding: var(--spacing-sm); } .upload-section h4 { font-size: 0.95rem; } .btn { padding: 12px 16px; font-size: 0.9rem; } .date-item { min-width: 120px; padding: 8px; } .date-label { font-size: 0.75rem; } .date-value { font-size: 0.9rem; } .section-title { font-size: 1.3rem; } .section-subtitle { font-size: 0.85rem; } .success-message { padding: var(--spacing-md); } .success-message h3 { font-size: 1.2rem; } .success-message p { font-size: 0.9rem; } }
+    </style>
+    </head>
+    <body>
+        <!-- Announcement Bar -->
+        <div class="announcement-bar alert-bar" id="announcementBar">
+            <div class="announcement-wrapper">
+                <div class="announcement-track">
+                    <div class="announcement-content">
+                        <div class="announcement-item highlight">
+                            <span class="announcement-label alert-label">⚠️ Alert:</span>
+                            <span class="announcement-date alert-date">Registration Slots Filling Fast!</span>
+                            <span class="announcement-label alert-label">Symposium registration last date:</span>
+                            <span class="announcement-date alert-date deadline-date">March 20</span>
+                            <span class="announcement-label alert-label">Hackathon:</span>
+                            <span class="announcement-date alert-date deadline-date" style="background: rgba(255, 107, 107, 0.3) !important; color: #ff6b6b !important; border-color: #ff6b6b !important;">🔒 CLOSED</span>
+                            <span class="announcement-label alert-label">Esports:</span>
+                            <span class="announcement-date alert-date deadline-date" style="background: rgba(255, 107, 107, 0.3) !important; color: #ff6b6b !important; border-color: #ff6b6b !important;">🔒 CLOSED</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="hero">
+                <div class="hero-content">
+                    <div class="hero-badge">24 25 26 March 2026 • Takshashila University</div>
+                    <h1 class="hero-title">Registration</h1>
+                    <p class="hero-subtitle">Join us for the biggest tech symposium of the year.</p>
+                </div>
+            </div>
+
+            <div class="section">
+            
+            </div>
+        </div>
+
+        <style>
+            .announcement-bar.alert-bar {
+                background: linear-gradient(135deg, #00d4ff 0%, #00b4a0 50%, #00d4ff 100%) !important;
+                position: fixed !important;
+                top: 0 !important;
+                left: 0 !important;
+                right: 0 !important;
+                z-index: 1001 !important;
+                padding: 6px 0 6px 0 !important;
+                min-height: auto !important;
+                overflow: hidden !important;
+            }
+            .announcement-wrapper {
+                overflow: hidden !important;
+                width: 100% !important;
+                display: block !important;
+            }
+            .announcement-track {
+                display: flex !important;
+                width: max-content !important;
+                animation: scroll-announcement 25s linear infinite !important;
+            }
+            .announcement-bar:hover .announcement-track {
+                animation-play-state: paused !important;
+            }
+            .announcement-content {
+                display: flex !important;
+                flex-shrink: 0 !important;
+                padding-right: 60px !important;
+            }
+            .announcement-item.highlight {
+                display: flex !important;
+                flex-wrap: nowrap !important;
+                align-items: center !important;
+                gap: 8px !important;
+                flex-shrink: 0 !important;
+            }
+            .alert-label {
+                color: rgba(10, 22, 40, 0.95) !important;
+                font-weight: 600 !important;
+                font-size: 0.85rem !important;
+            }
+            .alert-date {
+                background: rgba(10, 22, 40, 0.25) !important;
+                border-color: #00f0ff !important;
+                color: #0a1628 !important;
+                text-shadow: 0 0 10px rgba(0, 240, 255, 0.3) !important;
+                font-size: 0.85rem !important;
+                padding: 3px 10px !important;
+                flex-shrink: 0 !important;
+            }
+            .deadline-date {
+                background: rgba(10, 22, 40, 0.4) !important;
+                font-size: 0.95rem !important;
+                font-weight: 700 !important;
+                box-shadow: 0 0 15px rgba(0, 212, 255, 0.5), inset 0 0 10px rgba(0, 240, 255, 0.2) !important;
+                border: 1px solid #00f0ff !important;
+                color: #0a1628 !important;
+                text-shadow: 0 0 8px rgba(0, 240, 255, 0.5) !important;
+                animation: glow-pulse 2s ease-in-out infinite !important;
+            }
+            @keyframes glow-pulse {
+                0%, 100% { box-shadow: 0 0 15px rgba(0, 212, 255, 0.5), inset 0 0 10px rgba(0, 240, 255, 0.2); }
+                50% { box-shadow: 0 0 25px rgba(0, 212, 255, 0.8), inset 0 0 15px rgba(0, 240, 255, 0.4); }
+            }
+            @keyframes scroll-announcement {
+                0% { transform: translateX(0); }
+                100% { transform: translateX(-50%); }
+            }
+            .header { top: 36px !important; }
+            .hero { padding-top: calc(120px + var(--spacing-lg)) !important; }
+            @media (max-width: 768px) {
+                .announcement-bar.alert-bar { padding: 6px 0 6px 0 !important; }
+                .announcement-track { animation: scroll-announcement-mobile 10s linear infinite !important; }
+                .announcement-content { padding-right: 50px !important; width: max-content !important; }
+                .announcement-item.highlight { gap: 8px !important; flex-wrap: nowrap !important; white-space: nowrap !important; }
+                .alert-label { font-size: 0.75rem !important; font-weight: 600 !important; white-space: nowrap !important; }
+                .alert-date { font-size: 0.8rem !important; padding: 3px 8px !important; white-space: nowrap !important; }
+                .deadline-date { font-size: 0.85rem !important; font-weight: 700 !important; padding: 4px 10px !important; letter-spacing: 0.3px !important; white-space: nowrap !important; }
+                .header { top: 38px !important; }
+                .hero { padding-top: calc(100px + var(--spacing-md)) !important; }
+            }
+            @media (max-width: 480px) {
+                .announcement-bar.alert-bar { padding: 5px 0 5px 0 !important; }
+                .announcement-track { animation: scroll-announcement-mobile 12s linear infinite !important; }
+                .announcement-content { padding-right: 40px !important; width: max-content !important; }
+                .announcement-item.highlight { gap: 5px !important; flex-wrap: nowrap !important; white-space: nowrap !important; }
+                .alert-label { font-size: 0.65rem !important; font-weight: 600 !important; white-space: nowrap !important; }
+                .alert-date { font-size: 0.7rem !important; padding: 2px 6px !important; white-space: nowrap !important; }
+                .deadline-date { font-size: 0.75rem !important; font-weight: 700 !important; padding: 3px 8px !important; letter-spacing: 0.2px !important; display: inline-block !important; white-space: nowrap !important; }
+                .header { top: 36px !important; }
+                .hero { padding-top: calc(90px + var(--spacing-sm)) !important; }
+            }
+            @keyframes scroll-announcement-mobile {
+                0% { transform: translateX(0); }
+                100% { transform: translateX(-50%); }
+            }
+        </style>
+        <header class="header">
+            <div class="header-inner">
+                <a href="home.html" class="header-logo"><span class="logo-text">AURISTRA'<span>26</span></span></a>
+                <nav class="nav-menu" id="navMenu">
+                    <a href="home.html" class="nav-link">Home</a>
+                    <a href="events.html" class="nav-link">Events</a>
+                    <a href="hackathon.html" class="nav-link">Hackathon</a>
+                    <a href="schedule.html" class="nav-link">Schedule</a>
+                    <a href="prizes.html" class="nav-link">Prizes</a>
+                    <a href="facilities.html" class="nav-link">Facilities</a>
+                    <a href="about.html" class="nav-link">About</a>
+                    <a href="contact.html" class="nav-link">Contact</a>
+                    <a href="registration.html" class="nav-link nav-cta active">Register</a>
+                </nav>
+                <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+            </div>
+        </header>
+        <section class="section" style="padding-top: calc(80px + var(--spacing-lg));">
+            <div class="container" style="max-width: 900px;">
+                <div class="important-dates-section">
+                    <h3>Important Dates</h3>
+                    <div class="dates-grid">
+                        <div class="date-item"><span class="date-label">Registration Starts</span><span class="date-value">28 Feb 2026</span></div>
+                        <div class="date-item"><span class="date-label">Registration Ends</span><span class="date-value">16 Mar 2026</span></div>
+                        <div class="date-item"><span class="date-label">First Round Submission</span><span class="date-value">16 Mar 2026</span></div>
+                        <div class="date-item"><span class="date-label">First Results</span><span class="date-value">18 Mar 2026</span></div>
+                        <div class="date-item highlight"><span class="date-label">Final Round</span><span class="date-value">24, 25 & 26 Mar 2026</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="hero">
+            <div class="hero-content">
+                <div class="hero-badge">24 25 26 March 2026 • Takshashila University</div>
+                <h1 class="hero-title">Register Now</h1>
+                <p class="hero-subtitle">Join AURISTRA'26</p>
+                <p class="hero-org">School of Computational Engineering and Faculty of Engineering and Technology</p>
+            </div>
+        </section>
+
+                </div>
+                <section class="section" id="registration">
+                    <div class="container" style="max-width: 800px;">
+                        <div class="section-header">
+                            <h2 class="section-title">Event Registration</h2>
+                            <p class="section-subtitle">Choose your event and register now</p>
+                        </div>
+                        <div class="event-toggle">
+                            <button class="btn btn-secondary disabled" id="hackathonBtn" disabled>🔒 Hackathon <span class="status-badge closed">CLOSED</span></button>
+<button class="btn btn-secondary" id="symposiumBtn" onclick="window.open('https://docs.google.com/forms/d/e/1FAIpQLSc5hvQNtmSfZI8387f4KuoOtGflEZRZBGhfCyZ3Ql-C7CSb_Q/viewform', '_blank')">Symposium</button>
+<button class="btn btn-secondary disabled hackathon-closed" id="esportsBtn" disabled>🔒 Esports <span class="closed-badge">CLOSED</span></button>
+                        </div>
+hackathon-closed-section" id="hackathonSection" class="hackathon-closed"
+                    <div style="text-align: center; padding: 40px 20px; background: linear-gradient(135deg, rgba(255, 107, 107, 0.1), rgba(255, 107, 107, 0.05)); border: 2px dashed #ff6b6b; border-radius: 16px; margin-bottom: 30px;">
+                        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#ff6b6b" stroke-width="2" style="margin-bottom: 20px;"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+                        <h3 style="color: #ff6b6b; margin-bottom: 15px;">🔒 Hackathon Registrations CLOSED</h3>
+                        <p style="color: var(--text-secondary); font-size: 1.1rem; margin-bottom: 20px;">Registration period has ended. Thank you for your interest!</p>
+                        <p style="color: var(--text-primary); font-weight: 500;">Check <a href="hackathon.html" style="color: var(--accent-cyan);">Hackathon page</a> for updates or contact organizers.</p>
+                    </div>
+                    <div class="hackathon-step" id="hackathonStep1" style="display: none;">
+                        <div class="event-info">
+                            <h3>Hackathon 2026</h3>
+                            <ul><li>• Team of 3 Members</li></ul>
+                        </div>
+                        <div class="download-section">
+                            <h4>Download Resources</h4>
+                            <a href="assets/docs/AURISTRA finial Problem Statements 3.pdf" download class="btn btn-secondary">Download Problem Statements <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></a>
+                            <a href="assets/docs/Auristra Hackathon PPt Submittion Templete.pptx" download class="btn btn-secondary" id="downloadPPTBtn">Download PPT Templates <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></a>
+                        </div>
+                        <div style="margin-top: 25px; padding: 20px; background: linear-gradient(135deg, rgba(37, 211, 102, 0.1), rgba(18, 140, 126, 0.1)); border-radius: 12px; border: 1px solid rgba(37, 211, 102, 0.3); text-align: center;">
+                            <p style="color: var(--text-primary); margin-bottom: 12px; font-weight: 600;">Join our WhatsApp Group for updates:</p>
+                            <a href="https://chat.whatsapp.com/CrPYn3UWf3k8bkRcENjx49" target="_blank" class="btn btn-primary" style="display: inline-flex; align-items: center; justify-content: center; gap: 10px; background: linear-gradient(135deg, #25D366, #128C7E);"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> Join WhatsApp Group</a>
+                        </div>
+                        
+                        <!-- PPT Upload Required Notice -->
+                        <div style="margin-top: 25px; padding: 15px; background: rgba(255, 193, 7, 0.1); border-radius: 10px; border: 1px solid rgba(255, 193, 7, 0.3);">
+                            <p style="color: #ffc107; margin: 0; font-weight: 600; font-size: 0.95rem;">📢 Important: PPT Upload Required</p>
+                            <p style="color: var(--text-secondary); margin: 8px 0 0 0; font-size: 0.9rem;">After submitting your team details, you must upload your PPT presentation in the next step. From your presentations, teams will be selected for Round 2.</p>
+                        </div>
+                        
+                        <!-- Already Registered - Upload PPT Section -->
+                        <div style="margin-top: 30px; padding: 25px; background: linear-gradient(135deg, rgba(0, 212, 255, 0.15), rgba(0, 180, 160, 0.15)); border-radius: 16px; border: 2px solid var(--accent-cyan);">
+                            <h4 style="color: var(--accent-cyan); margin: 0 0 15px 0; font-size: 1.1rem; text-align: center;">🔄 Already Registered for Hackathon?</h4>
+                            <p style="color: var(--text-secondary); margin: 0 0 20px 0; font-size: 0.95rem; text-align: center;">If you've already registered for the hackathon but haven't submitted your PPT yet, upload it here to get selected for Round 2.</p>
+                            <div style="display: flex; flex-direction: column; gap: 15px; align-items: center;">
+                                <a href="https://forms.gle/7ot6SMgSkyMwKycH6" target="_blank" class="btn btn-primary" style="min-width: 280px; display: flex; align-items: center; justify-content: center; gap: 10px; background: linear-gradient(135deg, #ffc107, #ff9800); color: #000;">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                                    Upload PPT Here (Round 2 Selection)
+                                </a>
+                                <p style="color: var(--text-secondary); font-size: 0.85rem; margin: 0;">Click above if you already registered but didn't submit PPT</p>
+                            </div>
+                        </div>
+                        
+                        <div style="margin-top: 20px; text-align: center;">
+                            <p style="color: var(--text-secondary); margin: 0 0 15px 0; font-size: 0.9rem;">— OR —</p>
+                            <button type="button" class="btn btn-primary" id="proceedToTeamBtn" style="min-width: 250px;">Proceed to Team Details <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-left: 8px;"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+                        </div>
+                    </div>
+                    <div class="hackathon-step" id="hackathonStep2">
+                        <div class="event-info">
+                            <h3>Team Registration</h3>
+                            <ul><li>• Team of 3 Members</li></ul>
+                        </div>
+    <form class="registration-form" id="hackathonForm" onsubmit="return false;">
+                        <div class="form-group"><label for="hackTeamName">Team Name *</label><input type="text" id="hackTeamName" name="teamName" required placeholder="Enter team name"></div>
+                        <div class="form-group"><label for="hackLeaderName">Team Leader Name *</label><input type="text" id="hackLeaderName" name="leaderName" required placeholder="Enter leader name"></div>
+                        <div class="form-group"><label for="hackLeaderPhone">Team Leader Phone Number *</label><input type="tel" id="hackLeaderPhone" name="leaderPhone" required placeholder="+91 98765 43210"></div>
+                        <div class="form-group"><label for="hackLeaderEmail">Team Leader Email *</label><input type="email" id="hackLeaderEmail" name="leaderEmail" required placeholder="leader.email@example.com"></div>
+                        <div class="form-group"><label for="hackMember2Name">Member 2 Name *</label><input type="text" id="hackMember2Name" name="member2Name" required placeholder="Enter member 2 name"></div>
+                        <div class="form-group"><label for="hackMember2Email">Member 2 Email *</label><input type="email" id="hackMember2Email" name="member2Email" required placeholder="member2.email@example.com"></div>
+                        <div class="form-group"><label for="hackMember2Phone">Member 2 Phone Number *</label><input type="tel" id="hackMember2Phone" name="member2Phone" required placeholder="+91 98765 43210"></div>
+                        <div class="form-group"><label for="hackMember3Name">Member 3 Name *</label><input type="text" id="hackMember3Name" name="member3Name" required placeholder="Enter member 3 name"></div>
+                        <div class="form-group"><label for="hackMember3Email">Member 3 Email *</label><input type="email" id="hackMember3Email" name="member3Email" required placeholder="member3.email@example.com"></div>
+                        <div class="form-group"><label for="hackMember3Phone">Member 3 Phone Number *</label><input type="tel" id="hackMember3Phone" name="member3Phone" required placeholder="+91 98765 43210"></div>
+                        <div class="form-group"><label for="hackCollege">College Name *</label><input type="text" id="hackCollege" name="college" required placeholder="Your institution name"></div>
+                        <div class="text-center"><button type="submit" class="btn btn-primary" style="min-width: 250px;">Next Step: Upload PPT <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button></div>
+                    </form>
+                    </div>
+                    <div class="success-message" id="hackathonSuccess">
+                        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="var(--accent-cyan)" stroke-width="2" style="margin-bottom: 20px;"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                        <h3>Final Step : Upload PPT Presentation </h3>
+                        <p style="font-size: 0.9rem; color: var(--text-secondary); margin-top: 10px;">if any quries feel free to contact us</p>
+                        
+                        <!-- PPT Upload Section - Required for First Round -->
+                        <div style="margin-top: 25px; padding: 20px; background: rgba(255, 193, 7, 0.1); border-radius: 12px; border: 1px solid rgba(255, 193, 7, 0.3);">
+                            <h4 style="color: #ffc107; margin-bottom: 15px;">📢 Round 1: Upload Your Presentation Here</h4>
+                            <p style="color: var(--text-secondary); margin-bottom: 15px; font-size: 0.95rem;"><strong>Upload your presentation here for first round.</strong> From presentations, teams will be selected for Round 2.</p>
+                            <a href="https://forms.gle/7ot6SMgSkyMwKycH6" target="_blank" class="btn btn-primary" style="display: inline-block; text-align: center; background: linear-gradient(135deg, #ffc107, #ff9800); color: #000;">Upload PPT on Google Forms</a>
+                            <p style="color: var(--text-secondary); font-size: 0.8rem; margin-top: 10px;">Click the button above to upload your PPT presentation via Google Forms</p>
+                        </div>
+                        
+                        <!-- Round 2 Info -->
+                        <div style="margin-top: 20px; padding: 15px; background: rgba(0, 212, 255, 0.1); border-radius: 12px; border: 1px solid var(--accent-cyan);">
+                            <h4 style="color: var(--accent-cyan); margin-bottom: 10px;">🎯 Round 2 Selection</h4>
+                            <p style="color: var(--text-secondary); font-size: 0.9rem; margin: 0;">Teams will be selected for Round 2 based on their presentations. The final round will be held on 24, 25 & 26 March 2026.</p>
+                        </div>
+                        
+                        <div style="margin-top: 25px; padding-top: 20px; border-top: 1px solid var(--border-color);">
+                            <p style="color: var(--text-primary); margin-bottom: 15px; font-weight: 600;">Join our WhatsApp Group for updates:</p>
+    <a href="https://chat.whatsapp.com/CrPYn3UWf3k8bkRcENjx49" target="_blank" class="btn btn-primary" style="display: inline-flex; align-items: center; justify-content: center; gap: 10px;"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> Join WhatsApp Group</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="registration-card" id="symposiumSection">
+                        <div class="event-info">
+                           
+                            <h3>Symposium 2026 - Team Registration</h3>
+                    
+                            <p style="color: var(--text-secondary); margin-bottom:20px;">
+                                Symposium registration is now handled through Google Forms.
+                            </p>
+                    
+                            <ul>
+                                <li> For more details click the below button </li>
+                            </ul>
+                    
+                    
+                        <!-- Google Form Registration Button -->
+                    
+                        <div style="text-align:center; margin-top:30px;">
+                    
+                            <a href="https://docs.google.com/forms/d/e/1FAIpQLSc5hvQNtmSfZI8387f4KuoOtGflEZRZBGhfCyZ3Ql-C7CSb_Q/viewform"
+                               target="_blank"
+                               class="btn btn-primary"
+                               style="min-width:260px; display:inline-flex; align-items:center; justify-content:center; gap:10px;">
+                    
+                                Register for Symposium
+                    
+                                <svg width="20" height="20" viewBox="0 0 24 24"
+                                     fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                                    <polyline points="15 3 21 3 21 9"/>
+                                    <line x1="10" y1="14" x2="21" y2="3"/>
+                                </svg>
+                    
+                            </a>
+                    
+                            <p style="margin-top:15px; color: var(--text-secondary); font-size:0.9rem;">
+                                Click the button above to complete Symposium registration.
+                            </p>
+                    
+                        </div>
+                        <!-- Startup Pitch PPT Upload Option (KEEPING AS YOU REQUESTED) -->
+                    
+                        <div style="margin-top:40px; padding:20px; background: linear-gradient(135deg, rgba(255,193,7,0.15), rgba(255,152,0,0.15)); border-radius:12px; border:2px solid rgba(255,193,7,0.5);">
+                    
+                             <h4 style="color:#ffc107; margin-bottom:12px; text-align:center;">
+                                 🚀 Startup Pitch - Upload Your Presentation
+                            </h4>
+                    
+                            <p style="color: var(--text-secondary); margin-bottom:15px; font-size:0.9rem; text-align:center;">
+                                If you selected Startup Pitch in the Google Form, upload your pitch deck here for evaluation.
+                            </p>
+                    
+                            <div style="text-align:center;">
+                    
+                                <a href="https://docs.google.com/forms/d/e/1FAIpQLSe2zwHIZ3Fb97k6ZYmdi2fPCyngB6FTPQ6GLadC9E7tZFiLuQ/viewform"
+                                   target="_blank"
+                                   class="btn btn-primary"
+                                   style="display:inline-flex; align-items:center; justify-content:center; gap:10px; background: linear-gradient(135deg,#ffc107,#ff9800); color:#000; min-width:250px;">
+                    
+                                    <svg width="20" height="20" viewBox="0 0 24 24"
+                                         fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                        <polyline points="17 8 12 3 7 8"/>
+                                        <line x1="12" y1="3" x2="12" y2="15"/>
+                                    </svg>
+                    
+                                    Upload Startup Pitch PPT
+                    
+                                </a>
+                    
+                                <p style="color: var(--text-secondary); font-size:0.8rem; margin-top:10px;">
+                                    Required only for Startup Pitch participants
+                                </p>
+                    
+                            </div>
+                    
+                        </div>
+                    
+                    </div>
+                </div>
+            </div>
+            
+<div class="registration-card esports-closed hackathon-closed" id="esportsSection" style="opacity: 0.7; pointer-events: none;">
+                <div style="text-align: center; padding: 40px 20px; background: linear-gradient(135deg, rgba(255, 107, 107, 0.1), rgba(255, 107, 107, 0.05)); border: 2px dashed #ff6b6b; border-radius: 16px; margin-bottom: 30px;">
+                    <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#ff6b6b" stroke-width="2" style="margin-bottom: 20px;"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+                    <h3 style="color: #ff6b6b; margin-bottom: 15px;">🔒 Esports Registrations CLOSED</h3>
+                    <p style="color: var(--text-secondary); font-size: 1.1rem; margin-bottom: 20px;">Registration period has ended. Thank you for your interest!</p>
+                    <p style="color: var(--text-primary); font-weight: 500;">Check <a href="events.html" style="color: var(--accent-cyan);">Events page</a> for updates or contact organizers.</p>
+                </div>
+                    <!-- Step 2: Team Details Form (COMPLETE) -->
+                    <div class="esports-step" id="esportsStep2">
+    <div class="event-info">
+                            <h3>Team Details</h3>
+                            <ul>
+                                <li>• Team of 4 Members</li>
+                                <li>• Entry Fee: ₹20mOMP ET5 per player)</li>
+                                <li>• Payment via UPI QR Code<
+                            </ul>
+                            <p style="color: var(--accent-cyan); margin-top: 15px; font-weight: 600;">🍽️ Lunch → 12:00 PM to 1:00 PM</p>
+                        </div>
+                        <form class="registration-form" id="esportsForm">
+                        <div class="form-group"><label for="esportsTeamName">Team Name *</label><input type="text" id="esportsTeamName" name="teamName" required placeholder="Enter team name"></div>
+                        
+                        <!-- Team Leader Details -->
+                        <div style="margin: 25px 0; padding: 15px; background: rgba(0, 212, 255, 0.1); border-radius: 10px; border: 1px solid var(--accent-cyan);">
+                            <h4 style="color: var(--accent-cyan); margin: 0 0 15px 0;">👑 Team Leader Details</h4>
+                            <div class="form-group"><label for="esportsLeaderName">Team Leader Name *</label><input type="text" id="esportsLeaderName" name="leaderName" required placeholder="Enter leader name"></div>
+                            <div class="form-group"><label for="esportsLeaderPhone">Team Leader Phone Number *</label><input type="tel" id="esportsLeaderPhone" name="leaderPhone" required placeholder="+91 98765 43210"></div>
+                            <div class="form-group"><label for="esportsLeaderEmail">Team Leader Email *</label><input type="email" id="esportsLeaderEmail" name="leaderEmail" required placeholder="leader.email@example.com"></div>
+                            <div class="form-group"><label for="esportsLeaderFreeId">Team Leader Free Fire ID *</label><input type="text" id="esportsLeaderFreeId" name="leaderFreeId" required placeholder="Enter Free Fire ID (12345678)"></div>
+                        </div>
+                        
+                        <!-- Member 2 Details (COMPLETE) -->
+                        <div style="margin: 25px 0; padding: 15px; background: rgba(255, 255, 255, 0.05); border-radius: 10px; border: 1px solid var(--border-color);">
+                            <h4 style="color: var(--accent-cyan); margin: 0 0 15px 0;">👤 Member 2 Details</h4>
+                            <div class="form-group"><label for="esportsMember2Name">Member 2 Name *</label><input type="text" id="esportsMember2Name" name="member2Name" required placeholder="Enter member 2 name"></div>
+                            <div class="form-group"><label for="esportsMember2Phone">Member 2 Phone Number *</label><input type="tel" id="esportsMember2Phone" name="member2Phone" required placeholder="+91 98765 43210"></div>
+                            <div class="form-group"><label for="esportsMember2Email">Member 2 Email *</label><input type="email" id="esportsMember2Email" name="member2Email" required placeholder="member2.email@example.com"></div>
+                        </div>
+                        
+                        <!-- Member 3 Details (COMPLETE) -->
+                        <div style="margin: 25px 0; padding: 15px; background: rgba(255, 255, 255, 0.05); border-radius: 10px; border: 1px solid var(--border-color);">
+                            <h4 style="color: var(--accent-cyan); margin: 0 0 15px 0;">👤 Member 3 Details</h4>
+                            <div class="form-group"><label for="esportsMember3Name">Member 3 Name *</label><input type="text" id="esportsMember3Name" name="member3Name" required placeholder="Enter member 3 name"></div>
+                            <div class="form-group"><label for="esportsMember3Phone">Member 3 Phone Number *</label><input type="tel" id="esportsMember3Phone" name="member3Phone" required placeholder="+91 98765 43210"></div>
+                            <div class="form-group"><label for="esportsMember3Email">Member 3 Email *</label><input type="email" id="esportsMember3Email" name="member3Email" required placeholder="member3.email@example.com"></div>
+                        </div>
+                        
+                        <!-- Member 4 Details (COMPLETE) -->
+                        <div style="margin: 25px 0; padding: 15px; background: rgba(255, 255, 255, 0.05); border-radius: 10px; border: 1px solid var(--border-color);">
+                            <h4 style="color: var(--accent-cyan); margin: 0 0 15px 0;">👤 Member 4 Details</h4>
+                            <div class="form-group"><label for="esportsMember4Name">Member 4 Name *</label><input type="text" id="esportsMember4Name" name="member4Name" required placeholder="Enter member 4 name"></div>
+                            <div class="form-group"><label for="esportsMember4Phone">Member 4 Phone Number *</label><input type="tel" id="esportsMember4Phone" name="member4Phone" required placeholder="+91 98765 43210"></div>
+                            <div class="form-group"><label for="esportsMember4Email">Member 4 Email *</label><input type="email" id="esportsMember4Email" name="member4Email" required placeholder="member4.email@example.com"></div>
+                        </div>
+                        
+                        <div class="form-group"><label for="esportsCollege">College Name *</label><input type="text" id="esportsCollege" name="college" required placeholder="Your institution name"></div>
+                        
+                        <!-- Navigation Buttons (Back + Next) -->
+                        <div class="text-center" style="margin-top: 40px; display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+                            <button type="button" class="btn btn-secondary" id="esportsBackBtn" style="min-width:140px;">
+                                    ← Back
+                                </button>
+                            <button type="button" class="btn btn-primary" id="esportsToPaymentBtn" style="min-width: 200px;">
+                                Next: Payment Details 
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-left: 8px;"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                            </button>
+                        </div>
+                        </form>
+                    </div>
+                    
+                   
+                    <!-- Step 3: Payment Section -->
+                    <div class="esports-step" id="esportsStep3">
+                        <div class="event-info">
+                            <h3>Esports 2026 - Payment</h3>
+                            <ul>
+                                <li>• Entry Fee: ₹200 per team (₹50 per player)</li>
+                                <li>• Payment via UPI QR Code</li>
+                            </ul>
+                        </div>
+                        <form class="registration-form" id="esportsFormPayment" onsubmit="return false;">
+                        <div class="payment-section">
+                            <div style="text-align: center; margin: 20px 0;">
+                                <img src="assets/images/PHOTO-2026-03-04-16-02-18.jpg" alt="Payment Scanner" style="max-width: 200px; width: 100%; border-radius: 8px; border: 2px solid var(--accent-cyan);">
+                                <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 10px;">Scan to Pay - ₹200</p>
+                            </div>
+                            <p class="anti-fraud" style="text-align: center; margin-bottom: 20px;">⚠️ Payment once made is non-refundable.<br>⚠️ Enter correct transaction ID to avoid rejection.</p>
+                            <div class="form-group"><label for="esportsTransactionId">UPI Transaction ID *</label><input type="text" id="esportsTransactionId" name="transactionId" required placeholder="Enter transaction ID"></div>
+                            <div class="form-group">
+                                <label for="esportsPaymentApp">Payment App (optional)</label>
+                                <select id="esportsPaymentApp" name="paymentApp">
+                                    <option value="">Select app</option>
+                                    <option value="GPay">GPay</option>
+                                    <option value="PhonePe">PhonePe</option>
+                                    <option value="Paytm">Paytm</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Upload Payment Screenshot</label>
+                                <a href="https://docs.google.com/forms/d/e/1FAIpQLSdQef0CY3oTuNc8K_VbxsBLEfmTx8-5pt94vwnOwSxXQSzsmw/viewform" target="_blank" class="btn btn-primary" style="display: inline-block; text-align: center; width: 100%; box-sizing: border-box;">Upload Payment Screenshot <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-left: 8px;"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                                <p style="color: var(--text-secondary); font-size: 0.85rem; margin-top: 10px;">Click the button above to upload your payment screenshot via Google Forms. After submitting, please return to this page.</p>
+                            </div>
+                        </div>
+                        <div class="text-center"><button type="submit" class="btn btn-primary" style="min-width: 250px;">Submit Esports Registration <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-left: 8px;"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button></div>
+                        </form>
+                    </div>
+                    <div class="success-message" id="esportsSuccess">
+                        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="var(--accent-cyan)" stroke-width="2" style="margin-bottom: 20px;"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                        <h3>Registration Successful!</h3>
+                        <p>You'll receive confirmation via email / WhatsApp shortly.</p>
+                        <div style="margin-top: 25px; padding-top: 20px; border-top: 1px solid var(--border-color);">
+                            <p style="color: var(--text-primary); margin-bottom: 15px; font-weight: 600;">Join our WhatsApp Group for updates:</p>
+                            <a href="https://chat.whatsapp.com/CHhmlqhnzMXLoqSLfK8AcC" target="_blank" class="btn btn-primary" style="display: inline-flex; align-items: center; justify-content: center; gap: 10px;"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> Join WhatsApp Group</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <footer class="footer">
+            <div class="footer-inner">
+                <div class="footer-section">
+                    <h4>AURISTRA'26</h4>
+                    <p>A National Level Technical Symposium</p>
+                    <p>School of Computational Engineering and Faculty of Engineering and Technology</p>
+                    <p>Takshashila University</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <a href="events.html">Events</a>
+                    <a href="schedule.html">Schedule</a>
+                    <a href="registration.html">Registration</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Location</h4>
+                    <p>Takshashila University</p>
+                    <p>Tindivanam Taluk, Ongur</p>
+                    <p>Tamil Nadu 604305</p>
+                    <a href="https://www.google.com/maps/place/Takshashila+University,+Tindivanam+Taluk,+Ongur,+Tamil+Nadu+604305/data=!4m2!3m1!1s0x3a531501c8620677:0x57511cc958199077!17m2!4m1!1e3!18m1!1e1?utm_source=mstt_1&entry=gps&coh=192189&g_ep=CAESBjI2LjYuMRgAINeCAyqeASw5NDI2NzcyNyw5NDI5MjE5NSw5NDI5OTUzMiwxMDA3OTY0OTgsMTAwNzk3NzU3LDEwMDc5NjUzMSw5NDI4NDQ5MCw5NDI4MDU3Niw5NDIwNzM5NCw5NDIwNzUwNiw5NDIwODUwNiw5NDIxODY1Myw5NDIyOTgzOSw5NDI3NTE2OCw5NDI3OTYxOSwxMDA3OTE0ODMsMTAwNzk2MTkzQgJJTg%3D%3D&skid=2a5cadac-74b7-4f59-9ef6-1099f1d95212&g_st=aw" target="_blank" rel="noopener noreferrer" class="maps-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> View on Google Maps</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 AURISTRA Symposium. All Rights Reserved.</p>
+            </div>
+        </footer>
+        <!-- Firebase SDKs - Non-module for local file:// compatibility -->
+        <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+        <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+        <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-storage-compat.js"></script>
+        <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-analytics-compat.js"></script>
+        
+        <!-- Registration handler - regular script (imports ignored, fallback works) -->
+        <!-- Test: Open directly OR npx serve . -p 3000 -->
+
+        <script src="assets/js/firebase-registration.js"></script>
+        <script>
+            // Safe mobile navigation
+            const mobileToggle = document.getElementById('mobileToggle');
+            const navMenu = document.getElementById('navMenu');
+            if (mobileToggle && navMenu) {
+                mobileToggle.addEventListener('click', () => { 
+                    mobileToggle.classList.toggle('active'); 
+                    navMenu.classList.toggle('active'); 
+                });
+            }
+            
+            // Safe nav link handling
+            document.querySelectorAll('.nav-link').forEach(link => { 
+                link.addEventListener('click', () => { 
+                    if (mobileToggle) mobileToggle.classList.remove('active'); 
+                    if (navMenu) navMenu.classList.remove('active'); 
+                }); 
+            });
+            
+            // Safe header scroll effect
+            window.addEventListener('scroll', () => { 
+                const header = document.querySelector('.header'); 
+                if (header) {
+                    if (window.scrollY > 50) { 
+                        header.style.background = 'rgba(10, 22, 40, 0.98)'; 
+                        header.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.3)'; 
+                    } else { 
+                        header.style.background = 'rgba(10, 22, 40, 0.95)'; 
+                        header.style.boxShadow = 'none'; 
+                    } 
+                }
+            });
+            
+
+            
+            // Safe step functions
+            const symposiumBtn = document.getElementById('symposiumBtn'); 
+            const hackathonBtn = document.getElementById('hackathonBtn'); 
+            const esportsBtn = document.getElementById('esportsBtn'); 
+            
+            const symposiumSection = document.getElementById('symposiumSection'); 
+            const hackathonSection = document.getElementById('hackathonSection'); 
+            const esportsSection = document.getElementById('esportsSection'); 
+            
+            // default view 
+            hackathonSection.style.display = "block"; 
+            symposiumSection.style.display = "none"; 
+            esportsSection.style.display = "none"; 
+            
+            hackathonBtn.classList.add("active"); 
+            
+            hackathonBtn.onclick = () => { 
+                hackathonSection.style.display = "block"; 
+                symposiumSection.style.display = "none"; 
+                esportsSection.style.display = "none"; 
+            
+                hackathonBtn.classList.add("active"); 
+                symposiumBtn.classList.remove("active"); 
+                esportsBtn.classList.remove("active"); 
+            }; 
+            
+            symposiumBtn.onclick = () => { 
+                hackathonSection.style.display = "none"; 
+                symposiumSection.style.display = "block"; 
+                esportsSection.style.display = "none"; 
+            
+                symposiumBtn.classList.add("active"); 
+                hackathonBtn.classList.remove("active"); 
+                esportsBtn.classList.remove("active"); 
+            }; 
+            
+            esportsBtn.onclick = () => { 
+                hackathonSection.style.display = "none"; 
+                symposiumSection.style.display = "none"; 
+                esportsSection.style.display = "block"; 
+            
+                esportsBtn.classList.add("active"); 
+                hackathonBtn.classList.remove("active"); 
+                symposiumBtn.classList.remove("active"); 
+            };
+window.showHackathonStep = function(step) { 
+    document.querySelectorAll('.hackathon-step').forEach(s => s.classList.remove('active')); 
+    const stepEl = document.getElementById(`hackathonStep${step}`);
+    if (stepEl) stepEl.classList.add('active'); 
+};
+
+window.showEsportsStep = function(step) {
+    document.querySelectorAll('.esports-step').forEach(s => {
+        s.classList.remove('active');
+    });
+
+    const stepEl = document.getElementById('esportsStep' + step);
+    if (stepEl) {
+        stepEl.classList.add('active');
+    }
+};
+            
+            // Safe button listeners with null checks
+
+            
+            const esportsNextBtn = document.getElementById("esportsNextBtn");
+
+            if (esportsNextBtn) {
+                esportsNextBtn.addEventListener("click", function(e) {
+                    e.preventDefault();
+                    if (typeof showEsportsStep === 'function') {
+                        showEsportsStep(2);
+                    } else {
+                        console.error("showEsportsStep not found");
+                    }
+                });
+            }
+            
+            // Back button handler
+            const esportsBackBtn = document.getElementById('esportsBackBtn');
+            if (esportsBackBtn) {
+                esportsBackBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    console.log('⬅️ Back to Step 1');
+                    if (typeof showEsportsStep === 'function') {
+                        showEsportsStep(1);
+                    }
+                });
+            }
+            
+            // Enhanced Step 2 → Step 3 (FULL VALIDATION)
+            const esportsToPaymentBtn = document.getElementById('esportsToPaymentBtn');
+            if (esportsToPaymentBtn) {
+                esportsToPaymentBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // LOADING STATE
+                    const originalText = this.innerHTML;
+                    this.innerHTML = 'Validating...';
+                    this.disabled = true;
+                    
+                    const teamForm = document.getElementById('esportsForm');
+                    if (!teamForm) {
+                        console.error('❌ esportsForm missing');
+                        this.innerHTML = originalText;
+                        this.disabled = false;
+                        return;
+                    }
+                    
+                    // COMPLETE FIELD VALIDATION (all 15 fields)
+                    const requiredFields = [
+                        'teamName', 'leaderName', 'leaderPhone', 'leaderEmail', 'leaderFreeId',
+                        'member2Name', 'member2Phone', 'member2Email',
+                        'member3Name', 'member3Phone', 'member3Email', 
+                        'member4Name', 'member4Phone', 'member4Email',
+                        'college'
+                    ];
+                    
+                    let isValid = true;
+                    const errors = [];
+                    
+                    requiredFields.forEach(fieldName => {
+                        const field = teamForm.querySelector(`[name="${fieldName}"]`);
+                        if (!field) {
+                            console.warn('⚠️ Field missing:', fieldName);
+                            return;
+                        }
+                        
+                        if (!field.value.trim()) {
+                            isValid = false;
+                            field.style.borderColor = '#ff6b6b';
+                            field.style.background = 'rgba(255, 107, 107, 0.1)';
+                            errors.push(fieldName);
+                        } else {
+                            field.style.borderColor = '';
+                            field.style.background = '';
+                        }
+                    });
+                    
+                    // Phone number format validation
+                    const phoneFields = ['leaderPhone', 'member2Phone', 'member3Phone', 'member4Phone'];
+                    phoneFields.forEach(fieldName => {
+                        const field = teamForm.querySelector(`[name="${fieldName}"]`);
+                        if (field && field.value.trim() && !/^[6-9]\d{9}$/.test(field.value.replace(/\D/g, ''))) {
+                            isValid = false;
+                            field.style.borderColor = '#ffaa00';
+                            errors.push(fieldName + ' (invalid format)');
+                        }
+                    });
+                    
+                    if (!isValid) {
+                        console.log('❌ Validation failed:', errors);
+                        alert(`Please complete these fields:\n• ${errors.slice(0, 5).join('\n• ')}${errors.length > 5 ? '\n• ...and more' : ''}`);
+                        this.innerHTML = originalText;
+                        this.disabled = false;
+                        return;
+                    }
+                    
+                    console.log('✅ ALL FIELDS VALID → Proceeding to Payment');
+                    this.innerHTML = '✓ Moving to Payment...';
+                    
+                    if (typeof showEsportsStep === 'function') {
+                        setTimeout(() => showEsportsStep(3), 500);
+                    } else {
+                        console.error('❌ showEsportsStep unavailable');
+                        this.innerHTML = originalText;
+                        this.disabled = false;
+                    }
+                });
+            }
+            
+            const registerNowBtn = document.getElementById('registerNowBtn');
+            if (registerNowBtn) {
+                registerNowBtn.addEventListener('click', () => { 
+                    if (typeof showHackathonStep === 'function') showHackathonStep(2); 
+                });
+            }
+            
+            const proceedToTeamBtn = document.getElementById('proceedToTeamBtn');
+            if (proceedToTeamBtn) {
+                proceedToTeamBtn.addEventListener('click', () => { 
+                    if (typeof showHackathonStep === 'function') showHackathonStep(2); 
+                });
+            }
+            
+            // DOM load test for esports step 2
+            document.addEventListener('DOMContentLoaded', function() {
+                console.log('🎯 DOM loaded → ESPORTS SYSTEM TEST');
+                setTimeout(() => {
+                    const testBtn = document.getElementById('esportsNextBtn');
+                    const step2 = document.getElementById('esportsStep2');
+                    if (testBtn && step2) {
+                        console.log('✅ ESPORTS ELEMENTS READY:', testBtn.id, step2.id);
+                        console.log('🎮 Button CSS:', window.getComputedStyle(testBtn).pointerEvents);
+                        console.log('📋 Step 2 CSS:', window.getComputedStyle(step2).display);
+                    } else {
+                        console.error('❌ ESPORTS TEST FAILED → Missing elements');
+                    }
+                }, 500);
+            });
+
+            // Add spinner CSS globally
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes spin {
+                    0% { transform: rotate(0deg); }
+                    100% { transform: rotate(360deg); }
+                }
+                .btn-spinner {
+                    animation: spin 0.8s linear infinite !important;
+                }
+                #esportsNextBtn {
+                    pointer-events: auto !important;
+                    touch-action: manipulation !important;
+                    user-select: none;
+                }
+                .esports-step {
+                    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+                }
+                .esports-step.active {
+                    transform: translateY(0) !important;
+                }
+            `;
+            document.head.appendChild(style);
+
+            // Safe form submission handlers - only for existing forms
+            const hackathonForm = document.getElementById('hackathonForm');
+            if (hackathonForm) {
+                hackathonForm.addEventListener('submit', async function(e) { 
+                    e.preventDefault(); 
+                    e.stopPropagation();
+                    console.log('Hackathon form submitted');
+                    await waitForHandleFormSubmit();
+                    if (window.handleFormSubmit) { 
+                        window.handleFormSubmit(e, 'hackathon'); 
+                    } else { 
+                        console.error('Firebase registration handler not available after waiting.'); 
+                        alert('Firebase not initialized. Please refresh the page.'); 
+                    }
+                    return false;
+                });
+            }
+            
+            const esportsFormPayment = document.getElementById('esportsFormPayment');
+            if (esportsFormPayment) {
+                esportsFormPayment.addEventListener('submit', async function(e) { 
+                    e.preventDefault(); 
+                    e.stopPropagation();
+                    console.log('Esports form submitted');
+                    await waitForHandleFormSubmit();
+                    if (window.handleFormSubmit) { 
+                        window.handleFormSubmit(e, 'esports'); 
+                    } else { 
+                        console.error('Firebase registration handler not available after waiting.'); 
+                        alert('Firebase not initialized. Please refresh the page.'); 
+                    }
+                    return false;
+                });
+            }
+
+            async function waitForHandleFormSubmit() {
+                while (!window.handleFormSubmit) {
+                    console.log('Waiting for window.handleFormSubmit to be available...');
+                    await new Promise(resolve => setTimeout(resolve, 100)); // Wait for 100ms
+                }
+                console.log('window.handleFormSubmit is now available.');
+            }
+        </script>
+        <script>
+
+                
+
+                if (esportsForm) {
+                    esportsForm.addEventListener('submit', (event) => {
+                        event.preventDefault(); // Prevent default form submission
+
+                        const currentActiveStep = esportsSection.querySelector('.esports-step.active');
+                        if (currentActiveStep.id === 'esportsStep2') {
+                            // Basic validation for Step 2 before proceeding to Step 3
+                            const member2Name = document.getElementById('esportsMember2Name').value;
+                            const member2FreeFireId = document.getElementById('esportsMember2FreeFireId').value;
+                            const member3Name = document.getElementById('esportsMember3Name').value;
+                            const member3FreeFireId = document.getElementById('esportsMember3FreeFireId').value;
+                            const member4Name = document.getElementById('esportsMember4Name').value;
+                            const member4FreeFireId = document.getElementById('esportsMember4FreeFireId').value;
+
+                            if (member2Name && member2FreeFireId && member3Name && member3FreeFireId && member4Name && member4FreeFireId) {
+                                showStep(3);
+                            } else {
+                                alert('Please fill in all required fields for Team Details before proceeding.');
+                            }
+                        } else if (currentActiveStep.id === 'esportsStep3') {
+                            // This is where the actual form submission to Firebase would happen
+                            // For now, we'll just show a success message or handle it via firebase-registration.js
+                            // Assuming firebase-registration.js handles the actual submission
+                            console.log('Esports form submitted (client-side validation passed).');
+                            // You might want to call a function from firebase-registration.js here
+                            // For example: submitEsportsRegistration();
+                        }
+                    });
+                }
+
+                // Initial state: ensure only the first step is visible
+                showStep(1);
+            
+    </script>
+    
+
+        
+        <!-- Firebase SDK -->
+        <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+        <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+        <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-storage-compat.js"></script>
+        <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-analytics-compat.js"></script>
+        <script src="assets/js/firebase-registration.js"></script>
+        </body>
+        </html>

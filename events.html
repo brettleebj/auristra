@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://www.gstatic.com https://www.googletagmanager.com 'unsafe-inline'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://*.firebaseio.com https://*.googleapis.com https://www.gstatic.com;">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="X-XSS-Protection" content="1; mode=block">
+    <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events - AURISTRA – Symposium</title>
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="stylesheet" href="assets/css/home.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Announcement Bar -->
+    <div class="announcement-bar alert-bar" id="announcementBar">
+        <div class="announcement-wrapper">
+            <div class="announcement-track">
+                <!-- Original Content -->
+                <div class="announcement-content">
+                    <div class="announcement-item highlight">
+                        <span class="announcement-label alert-label">⚠️ Alert:</span>
+                        <span class="announcement-date alert-date">Registration Slots Filling Fast!</span>
+                        <span class="announcement-label alert-label">Symposium registration last date:</span>
+                        <span class="announcement-date alert-date deadline-date">March 20</span>
+                        <span class="announcement-label alert-label">Hackathon registration last date:</span>
+                        <span class="announcement-date alert-date deadline-date">March 16</span>
+                    </div>
+                </div>
+                <!-- Duplicated Content for seamless scrolling -->
+                <div class="announcement-content">
+                    <div class="announcement-item highlight">
+                        <span class="announcement-label alert-label">⚠️ Alert:</span>
+                        <span class="announcement-date alert-date">Registration Slots Filling Fast!</span>
+                        <span class="announcement-label alert-label">Symposium registration last date:</span>
+                        <span class="announcement-date alert-date deadline-date">March 20</span>
+                        <span class="announcement-label alert-label">Hackathon registration last date:</span>
+                        <span class="announcement-date alert-date deadline-date">March 16</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        /* Announcement Bar Styles - Cyan/Teal Theme (Sync with Website) - Fixed Position */
+        .announcement-bar.alert-bar {
+            background: linear-gradient(135deg, #00d4ff 0%, #00b4a0 50%, #00d4ff 100%) !important;
+            position: fixed !important;
+            top: 0 !important;
+            left: 0 !important;
+            right: 0 !important;
+            z-index: 1001 !important;
+            padding: 6px 0 6px 0 !important;
+            min-height: auto !important;
+            overflow: hidden !important;
+        }
+        
+        .announcement-bar.alert-bar::before {
+            background: linear-gradient(90deg, #00f0ff, #00d4ff, #00b4a0, #00f0ff) !important;
+            background-size: 300% 100% !important;
+        }
+        
+        /* Wrapper for proper overflow handling */
+        .announcement-wrapper {
+            overflow: hidden !important;
+            width: 100% !important;
+            display: block !important;
+        }
+        
+        /* Track container for scrolling */
+        .announcement-track {
+            display: flex !important;
+            width: max-content !important;
+            animation: scroll-announcement 25s linear infinite !important;
+        }
+        
+        /* Pause on hover for readability */
+        .announcement-bar:hover .announcement-track {
+            animation-play-state: paused !important;
+        }
+        
+        .announcement-content {
+            display: flex !important;
+            flex-shrink: 0 !important;
+            padding-right: 60px !important;
+        }
+        
+        .announcement-item.highlight {
+            display: flex !important;
+            flex-wrap: nowrap !important;
+            align-items: center !important;
+            gap: 8px !important;
+            flex-shrink: 0 !important;
+        }
+        
+        .alert-label {
+            color: rgba(10, 22, 40, 0.95) !important;
+            font-weight: 600 !important;
+            font-size: 0.85rem !important;
+        }
+        
+        .alert-date {
+            background: rgba(10, 22, 40, 0.25) !important;
+            border-color: #00f0ff !important;
+            color: #0a1628 !important;
+            text-shadow: 0 0 10px rgba(0, 240, 255, 0.3) !important;
+            font-size: 0.85rem !important;
+            padding: 3px 10px !important;
+            flex-shrink: 0 !important;
+        }
+        
+        .deadline-date {
+            background: rgba(10, 22, 40, 0.4) !important;
+            font-size: 0.95rem !important;
+            font-weight: 700 !important;
+            box-shadow: 0 0 15px rgba(0, 212, 255, 0.5), inset 0 0 10px rgba(0, 240, 255, 0.2) !important;
+            border: 1px solid #00f0ff !important;
+            color: #0a1628 !important;
+            text-shadow: 0 0 8px rgba(0, 240, 255, 0.5) !important;
+            animation: glow-pulse 2s ease-in-out infinite !important;
+        }
+        
+        @keyframes glow-pulse {
+            0%, 100% {
+                box-shadow: 0 0 15px rgba(0, 212, 255, 0.5), inset 0 0 10px rgba(0, 240, 255, 0.2);
+            }
+            50% {
+                box-shadow: 0 0 25px rgba(0, 212, 255, 0.8), inset 0 0 15px rgba(0, 240, 255, 0.4);
+            }
+        }
+        
+        /* Keyframes for smooth continuous scroll */
+        @keyframes scroll-announcement {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                /* Move by -50% of the track width (which includes both content copies) */
+                transform: translateX(-50%);
+            }
+        }
+        
+        /* Header adjustment when announcement bar is visible - account for fixed bar */
+        .header {
+            top: 36px !important;
+        }
+        
+        /* Hero section adjustment */
+        .hero {
+            padding-top: calc(120px + var(--spacing-lg)) !important;
+        }
+        
+        @media (max-width: 768px) {
+            .announcement-bar.alert-bar {
+                padding: 6px 0 6px 0 !important;
+            }
+            
+            .announcement-track {
+                animation: scroll-announcement-mobile 10s linear infinite !important;
+            }
+            
+            .announcement-content {
+                padding-right: 50px !important;
+                width: max-content !important;
+            }
+            
+            .announcement-item.highlight {
+                gap: 8px !important;
+                flex-wrap: nowrap !important;
+                white-space: nowrap !important;
+            }
+            
+            /* Mobile: Make Last Registration more prominent */
+            .alert-label {
+                font-size: 0.75rem !important;
+                font-weight: 600 !important;
+                white-space: nowrap !important;
+            }
+            
+            .alert-date {
+                font-size: 0.8rem !important;
+                padding: 3px 8px !important;
+                white-space: nowrap !important;
+            }
+            
+            /* Enhanced deadline date styling for mobile - more prominent */
+            .deadline-date {
+                font-size: 0.85rem !important;
+                font-weight: 700 !important;
+                padding: 4px 10px !important;
+                letter-spacing: 0.3px !important;
+                white-space: nowrap !important;
+            }
+            
+            .header {
+                top: 38px !important;
+            }
+            
+            .hero {
+                padding-top: calc(100px + var(--spacing-md)) !important;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .announcement-bar.alert-bar {
+                padding: 5px 0 5px 0 !important;
+            }
+            
+            .announcement-track {
+                animation: scroll-announcement-mobile 12s linear infinite !important;
+            }
+            
+            .announcement-content {
+                padding-right: 40px !important;
+                width: max-content !important;
+            }
+            
+            /* Mobile small: Keep content in single line */
+            .announcement-item.highlight {
+                gap: 5px !important;
+                flex-wrap: nowrap !important;
+                white-space: nowrap !important;
+            }
+            
+            .alert-label {
+                font-size: 0.65rem !important;
+                font-weight: 600 !important;
+                white-space: nowrap !important;
+            }
+            
+            .alert-date {
+                font-size: 0.7rem !important;
+                padding: 2px 6px !important;
+                white-space: nowrap !important;
+            }
+            
+            /* Enhanced deadline date styling for small mobile */
+            .deadline-date {
+                font-size: 0.75rem !important;
+                font-weight: 700 !important;
+                padding: 3px 8px !important;
+                letter-spacing: 0.2px !important;
+                display: inline-block !important;
+                white-space: nowrap !important;
+            }
+            
+            .header {
+                top: 36px !important;
+            }
+            
+            .hero {
+                padding-top: calc(90px + var(--spacing-sm)) !important;
+            }
+        }
+        
+        /* Keyframes for mobile scroll - slower to show all content */
+        @keyframes scroll-announcement-mobile {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+    </style>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-inner">
+            <a href="home.html" class="header-logo">
+                <span class="logo-text">AURISTRA'<span>26</span></span>
+            </a>
+            
+            <nav class="nav-menu" id="navMenu">
+                <a href="home.html" class="nav-link">Home</a>
+                <a href="events.html" class="nav-link active">Events</a>
+                <a href="hackathon.html" class="nav-link">Hackathon</a>
+                <a href="schedule.html" class="nav-link">Schedule</a>
+                <a href="prizes.html" class="nav-link">Prizes</a>
+                <a href="facilities.html" class="nav-link">Facilities</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+                <a href="registration.html" class="nav-link nav-cta">Register</a>
+            </nav>
+            
+            <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">March 24-26, 2026 • Takshashila University</div>
+            <h1 class="hero-title">Events</h1>
+            <p class="hero-subtitle">Explore Our Competitions</p>
+
+
+
+            
+            <div class="hero-cta">
+                <a href="registration.html" class="btn btn-primary">
+                    Register Now
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                </a>
+                <a href="schedule.html" class="btn btn-secondary">View Schedule</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Events Section -->
+    <section class="section" id="events">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Competition Events</h2>
+                <p class="section-subtitle">Showcase your skills in exciting challenges</p>
+            </div>
+            
+            <div class="highlights-grid">
+                <!-- Hackathon -->
+                <div class="highlight-card" onclick="showDetails('hackathon')">
+                    <div class="event-poster">
+                        <img src="assets/images/PHOTO-2026-02-28-23-37-10.jpg" alt="48 Hours Hackathon Poster" loading="lazy">
+                    </div>
+                    <h3>48 Hours Hackathon</h3>
+                </div>
+                
+                <!-- Image Prompting -->
+                <div class="highlight-card" onclick="showDetails('imagePrompting')">
+                    <div class="event-poster">
+                        <img src="assets/images/image-prompting-poster.jpg" alt="Image Prompting Poster" loading="lazy">
+                    </div>
+                    <h3>Image Prompting</h3>
+                </div>
+                
+                <!-- Website Prompt -->
+                <div class="highlight-card" onclick="showDetails('websitePrompt')">
+                    <div class="event-poster">
+                        <img src="assets/images/website-prompting-poster.jpg" alt=""Website Prompting Challenge"" Poster loading lazy="">
+                    </div>
+                    <h3>The Website Prompting Challenge</h3>
+                </div>
+                
+                <!-- Startup Pitch -->
+                <div class="highlight-card" onclick="showDetails('startupPitch')">
+                    <div class="event-poster">
+                        <img src="assets/images/startup-pitch-poster.jpg" alt="Startup Pitch Poster" loading="lazy">
+                    </div>
+                    <h3>Startup Pitch</h3>
+                </div>
+                
+                <!-- E-Sports -->
+                <div class="highlight-card" onclick="showDetails('esports')">
+                    <div class="event-poster">
+                        <img src="assets/images/esports-poster.jpg" alt="E-Sports Poster" loading="lazy">
+                    </div>
+                    <h3>E-Sports</h3>
+                </div>
+                
+                <!-- IPL Bidding -->
+                <div class="highlight-card" onclick="showDetails('iplBidding')">
+                    <div class="event-poster">
+                        <img src="assets/images/ipl-bidding-poster-new.png" alt="IPL Bidding Poster" loading="lazy">
+                    </div>
+                    <h3>IPL Bidding</h3>
+                </div>
+                
+                <!-- Treasure Hunt -->
+                <div class="highlight-card" onclick="showDetails('treasureHunt')">
+                    <div class="event-poster">
+                        <img src="assets/images/treasurehunt-poster.png" alt="Treasure Hunt Poster" loading="lazy">
+                    </div>
+                    <h3>Treasure Hunt</h3>
+                </div>
+                
+                <!-- Debugging -->
+                <div class="highlight-card" onclick="showDetails('debugging')">
+                    <div class="event-poster">
+                        <img src="assets/images/IMG_1202.jpg" alt="Debugging Poster" loading="lazy">
+                    </div>
+                    <h3>Debugging</h3>
+                </div>
+                
+                <!-- Ideathon -->
+                <div class="highlight-card ideathon-card" onclick="showDetails('ideathon')">
+                    <div class="event-poster">
+                        <img src="assets/images/ideathon-poster.jpg" alt="Ideathon Poster" loading="lazy">
+                    </div>
+                    <h3>Ideathon</h3>
+                </div>
+                
+                <!-- Blind the Algorithm -->
+                <div class="highlight-card" onclick="showDetails('blindAlgorithm')">
+                    <div class="event-poster">
+                        <img src="assets/images/mind-the-algorithm-poster.png" alt="Blind the Algorithm Poster" loading="lazy">
+                    </div>
+                    <h3>Blind the Algorithm</h3>
+                </div>
+            </div>
+            
+            <div class="text-center mt-2">
+                <a href="registration.html" class="btn btn-primary">
+                    Register for Events
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal -->
+<div id="modal" class="modal" style="display: none; position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.9); backdrop-filter: blur(5px);">
+        <div class="modal-content" style="background: var(--background-card); margin: 2% auto; padding: 40px; border: 1px solid var(--border-color); border-radius: 16px; width: 95%; max-width: 900px; color: var(--text-primary); text-align: left; position: relative; max-height: 90vh; overflow-y: auto;">
+            <span class="close" onclick="closeModal()" style="position: absolute; top: 15px; right: 20px; color: var(--accent-cyan); font-size: 28px; font-weight: bold; cursor: pointer;">&times;</span>
+            <h2 id="modal-title" style="color: var(--accent-cyan); margin-bottom: 20px;"></h2>
+            <p id="modal-details" style="color: var(--text-secondary); line-height: 1.8;"></p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-section">
+                <h4>AURISTRA</h4>
+                <p>A National Level Technical Symposium</p>
+                <p>Conducted by School of Computational Engineering and Faculty of Engineering and Technology</p>
+                <p>Takshashila University</p>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <a href="events.html">Events</a>
+                <a href="schedule.html">Schedule</a>
+                <a href="registration.html">Registration</a>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Location</h4>
+                <p>Takshashila University</p>
+                <p>Tindivanam Taluk, Ongur</p>
+                <p>Tamil Nadu 604305</p>
+                <a href="https://www.google.com/maps/place/Takshashila+University,+Tindivanam+Taluk,+Ongur,+Tamil+Nadu+604305/data=!4m2!3m1!1s0x3a531501c8620677:0x57511cc958199077!17m2!4m1!1e3!18m1!1e1?utm_source=mstt_1&entry=gps&coh=192189&g_ep=CAESBjI2LjYuMRgAINeCAyqeASw5NDI2NzcyNyw5NDI5MjE5NSw5NDI5OTUzMiwxMDA3OTY0OTgsMTAwNzk3NzU3LDEwMDc5NjUzMSw5NDI4NDQ5MCw5NDI4MDU3Niw5NDIwNzM5NCw5NDIwNzUwNiw5NDIwODUwNiw5NDIxODY1Myw5NDIyOTgzOSw5NDI3NTE2OCw5NDI3OTYxOSwxMDA3OTE0ODMsMTAwNzk2MTkzQgJJTg%3D%3D&skid=2a5cadac-74b7-4f59-9ef6-1099f1d95212&g_st=aw%0A" target="_blank" rel="noopener noreferrer" class="maps-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                        <circle cx="12" cy="10" r="3"/>
+                    </svg>
+                    View on Google Maps
+                </a>
+            </div>
+        </div>
+
+        
+        <div class="footer-bottom">
+            <p>&copy; AURISTRA Symposium. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Event Details Data
+        const eventDetails = {
+hackathon: { 
+                title: '48 Hours Hackathon – Rules & Guidelines', 
+                details: `<div class="rules-container">
+                    <div class="rule-section">
+                        <h4>🎯 About the Event</h4>
+                        <p>The 48 Hours Hackathon is an intensive innovation challenge where teams build creative and impactful solutions within 48 continuous hours and present their working prototypes to the judges.</p>
+                    </div>
+                    
+                    <div class="rule-section">
+                        <h4>👥 Team Composition</h4>
+                        <ul>
+                            <li>Each team must consist of <strong>3 members only</strong></li>
+                            <li>All members must be from the <strong>same institution and other instutitions also allowed </strong></li>
+                            <li>All participants must <strong>bring their own laptop</strong></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="rule-section">
+                        <h4>📋 Rules & Regulations</h4>
+                        <ul>
+                            <li>Projects must be developed during the <strong>48 hours only</strong></li>
+                            <li><strong>No pre-built or plagiarized projects</strong> allowed</li>
+                            <li>Teams must submit their <strong>first round PPT</strong> within the given time</li>
+                            <li>Final submission must include <strong>source code, presentation, and live demo</strong> before the deadline</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="rule-section">
+                        <h4>🏆 Prizes</h4>
+                        <ul>
+                            <li>🥇 1st Prize: ₹10,000</li>
+                            <li>🥈 2nd Prize: ₹4,000</li>
+                            <li>🥉 3rd Prize: ₹1,500</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="rule-section">
+                        <h4>⚠️ Important Notes</h4>
+                        <ul>
+                            <li><strong>Judges decision will be final</strong></li>
+                            <li>Any rule violation will lead to <strong>disqualification</strong></li>
+                        </ul>
+                    </div>
+                </div>` 
+            },
+imagePrompting: {
+                title: 'Image Prompting – Rules & Guidelines', 
+                details: `<div class="rules-container">
+                    <div class="rule-section">
+                        <h4>1️⃣ Participation</h4>
+                        <ul>
+                            <li>This is a <strong>3 participants</strong> event</li>
+                            <li>Each participant competes individually</li>
+                            <li>Bring your own laptops </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="rule-section">
+                        <h4>2️⃣ Image Generation Attempts</h4>
+                        <ul>
+                            <li>Participants will be given only <strong>2 chances</strong> to generate the image</li>
+                            <li>These 2 attempts must be completed within <strong>10 minutes per round</strong></li>
+                            <li>Exceeding the allowed attempts or time will lead to <strong>disqualification</strong></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="rule-section">
+                        <h4>3️⃣ Event Structure</h4>
+                        <ul>
+                            <li>The competition consists of <strong>3 Rounds</strong>:</li>
+                            <li>• Round 1: 30 participants</li>
+                            <li>• Round 2: 15 participants</li>
+                            <li>• Round 3 (Final Round): 5 participants</li>
+                            <li>Each round duration: <strong>10 minutes</strong></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="rule-section">
+                        <h4>4️⃣ Evaluation Criteria</h4>
+                        <ul>
+                            <li>⏱ <strong>Timing</strong> – Completion within the given time</li>
+                            <li>🖼 <strong>Similarity Level</strong> – Accuracy and resemblance between the given image and the generated image</li>
+                            <li>🎯 <strong>Prompt Efficiency</strong> – How effectively the prompt recreates the original image</li>
+                            <li>No. Of chances used will be considered</li>
+                        </ul>
+                        <p class="warning">⚠ If any participant is found generating images beyond the allowed attempts or time limit, they will be disqualified immediately. Judge's decision will be final and binding.</p>
+                    </div>
+                    
+                    <div class="rule-section">
+                        <h4>5️⃣ AI Platform Usage</h4>
+                        <ul>
+                            <li>Participants may use <strong>any AI image generation platform</strong></li>
+                            <li>The platform must be <strong>declared before starting</strong> the round</li>
+                            <li>Changing platforms during the round is <strong>not allowed</strong></li>
+                        </ul>
+                    </div>
+                </div>` 
+            },
+            websitePrompt: { 
+                title: 'The Website Prompting Challenge – Rules & Guidelines', 
+                details: `<div class="rules-container">
+                    <div class="rule-section">
+                        <h4>🎯 About the Event</h4>
+                        <p><strong>"Creativity is Intelligence having fun"</strong></p>
+                        <p>The Website Prompting Challenge is a creative sprint where imagination meets technology. In a limited time, participants transform prompts into interactive digital experiences, showcasing how design and innovation can come alive on the web. It's a celebration of speed, originality, and the art of turning ideas into reality.</p>
+                        <p>More than just a competition, it is a stage for creative minds to push boundaries, experiment with design, and express individuality through digital storytelling. Each project becomes a reflection of how diverse perspectives can shape unique solutions, turning simple prompts into vibrant, functional interfaces.</p>
+                    </div>
+                    
+                    <div class="rule-section">
+                        <h4>👥 Team Composition</h4>
+                        <ul>
+                            <li>Each team must consist of <strong>3 members</strong></li>
+                            <li>All participants must <strong>bring their own laptop</strong></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="rule-section">
+                        <h4>⏱ Challenge Duration</h4>
+                        <ul>
+                            <li>The challenge duration is <strong>strictly 30 minutes</strong></li>
+                            <li>Teams will build a frontend website based on the given theme</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="rule-section">
+                        <h4>🤖 AI Tools Usage</h4>
+                        <ul>
+                            <li><strong>AI tools may be used</strong> to assist in generating ideas, starter code, or design inspiration</li>
+                            <li>AI tools may be used for <strong>coding support only</strong>, such as generating starter code, refining layouts, or assisting with design ideas</li>
+                            
+                    </div>
+                    
+                    <div class="rule-section">
+                        <h4>⚠️ Important Notes</h4>
+                        <ul>
+                            <li><strong>Judges decision will be final</strong></li>
+                            <li>Any rule violation will lead to <strong>disqualification</strong></li>
+                            <li><strong>Theme will be provided by the organizers</strong> — participants cannot use AI to generate their own prompts</li>
+                         </ul>
+                    </div>
+                </div>` 
+            },
+            startupPitch: { 
+                title: 'Startup Pitch – Rules & Guidelines',
+                details: `<div class="rules-container">
+                    <div class="rule-section">
+                        <h4>🎯 About the Event</h4>
+                        <p>Startup Pitch is a team competition event where participants present their original business ideas to a panel of judges. This is an opportunity to showcase your entrepreneurial skills and pitch your billion-dollar idea!</p>
+                    </div>
+                    
+                    <div class="rule-section">
+                        <h4>1️⃣ Eligibility</h4>
+                        <ul>
+                            <li>Only <strong>3 participants per team is alowed in this event</strong></li>
+                            <li> </li>
+                            <li>Participants must Bring their own laptops <strong></strong></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="rule-section">
+                        <h4>2️⃣ Presentation Format</h4>
+                        <ul>
+                            <li>The pitch must be presented using <strong>PowerPoint (PPT)</strong></li>
+                            <li>Participants are permitted to use <strong>AI tools</strong> to prepare their presentation</li>
+                            <li>The <strong>core idea must be original</strong> and developed by the participant</li>
+                            <li><strong>Plagiarism</strong> or copying existing business models without significant modification will lead to <strong>disqualification</strong></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="rule-section">
+                        <h4>⏱ Time Limit</h4>
+                        <ul>
+                           
+                            <li><strong>5 minutes</strong> for Startup Pitch Presentation</li>
+                            <li><strong>3 minutes</strong> for Jury Evaluation and Question & Answer session</li>
+                            <li><strong>Total stage time per teamw: 8 minutes</strong></li>
+                            <li>Exceeding the time limit may result in <strong>point deduction</strong></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="rule-section">
+                        <h4>📋 Recommended Pitch Structure</h4>
+                        <ul>
+                            
+                            <li><strong>Problem Statement</strong> – What problem are you solving?</li>
+                            <li><strong>Proposed Solution</strong> – How will you solve it?</li>
+                            <li><strong>Target Market</strong> – Who are your customers?</li>
+                            <li><strong>Business Model</strong> – How will your business work?</li>
+                            <li><strong>Revenue Plan</strong> – How will you make money?</li>
+                            <li><strong>Competitive Advantage</strong> – What makes you unique?</li>
+                            <li><strong>Future Scope and Scalability</strong> – What's your growth plan?</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="rule-section">
+                        <h4>🏆 Judging Criteria</h4>
+                        <ul>
+                            <li>🎨 <strong>Innovation and Creativity</strong></li>
+                            <li>🎯 <strong>Problem-Solution Fit</strong></li>
+                            <li>💼 <strong>Business Feasibility</strong></li>
+                            <li>📈 <strong>Market Potential</strong></li>
+                            <li>🗣 <strong>Presentation Skills</strong></li>
+                            <li>❓ <strong>Ability to Respond to Jury Questions</strong></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="rule-section">
+                        <h4>💻 Technical Guidelines</h4>
+                        <ul>
+                            <li>Participants must bring their presentation in <strong>PPT or PDF format</strong></li>
+                            <li>Presentations must be submitted before the event begins, as per organizer instructions</li>
+                            <li>Any technical issue during the presentation will be considered part of the participant's allotted time</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="rule-section">
+                        <h4>📤 Upload Your Presentation</h4>
+                        <p>Please upload your PowerPoint presentation using the button below:</p>
+                        <a href="https://docs.google.com/forms/d/e/1FAIpQLSe2zwHIZ3Fb97k6ZYmdi2fPCyngB6FTPQ6GLadC9E7tZFiLuQ/viewform" target="_blank" class="btn btn-primary" style="display: inline-block; margin-top: 15px; text-decoration: none;">
+                            Upload Your PPT
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-left: 8px;">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                <polyline points="17 8 12 3 7 8"/>
+                                <line x1="12" y1="3" x2="12" y2="15"/>
+                            </svg>
+                        </a>
+                    </div>
+                    
+                    <div class="rule-section">
+                        <h4>🏅 Prize Details</h4>
+                        <ul>
+                            <li><strong>Single Winner Only</strong></li>
+                            <li>🥇 Cash Prize: <strong>Rs. 2000</strong></li>
+                            <li>No runner-up prize will be awarded</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="rule-section">
+                        <h4>⚖️ Code of Conduct</h4>
+                        <ul>
+                            <li>Participants must maintain <strong>professional behavior</strong> throughout the event</li>
+                            <li>Any form of misconduct or rule violation will lead to <strong>immediate disqualification</strong></li>
+                            <li>The decision of the judges will be <strong>final and binding</strong></li>
+                        </ul>
+                    </div>
+                </div>` 
+            },
+esports: { 
+                title: '🔥 FREE FIRE BR SQUAD TOURNAMENT', 
+                details: `<div class="rules-container">
+                    <div class="rule-section">
+                        <h4>🎯 About the Event</h4>
+                        <p>Compete in the ultimate Free Fire Battle Royale Squad tournament! Form your team and prove you're the best squad in the arena.</p>
+                    </div>
+                    
+                    <div class="rule-section">
+                        <h4>👥 Team Formation</h4>
+                        <ul>
+                            <li><strong>Game Mode:</strong> Battle Royale (BR) – Squad</li>
+<li><strong>Each team:</strong> 4 players</li>
+                            <li><strong>Total players:</strong> 192</li>
+                            <li><strong>Total teams:</strong> 48 teams</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="rule-section">
+                        <h4>🎮 Match Format</h4>
+                        <ul>
+                            <li>All matches will be <strong>Custom Room BR</strong> matches</li>
+                            <li>Each BR room will have <strong>12 teams only</strong></li>
+                            <li>Standard BR map (as decided by organizers)</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="rule-section">
+                        <h4>🏆 Tournament Rounds</h4>
+                        <ul>
+                            <li><strong>Round 1 (Qualifying Round)</strong></li>
+                            <li>• Total Teams: 12 (4 BR classic room matches conducted)</li>
+                            <li>• Teams divided into multiple BR rooms</li>
+                            <li>• Each room: Top 3 teams qualify</li>
+                            <li>• Top teams from each room will qualify</li>
+                        </ul>
+                        <ul>
+                            <li><strong>Final Round (Grand Final)</strong></li>
+                            <li>• BR Classic room match with 12 teams</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="rule-section">
+                        <h4>⚠️ General Rules</h4>
+                        <ul>
+                            <li>❌ <strong>No hack</strong></li>
+                            <li>❌ <strong>No panel</strong></li>
+                            <li>❌ <strong>No third-party tools or cheats</strong></li>
+                            <li>❌ <strong>No unfair gameplay</strong></li>
+                            <li>👉 If <strong>EVEN ONE</strong> player in a team is caught cheating, the <strong>ENTIRE TEAM</strong> will be <strong>DISQUALIFIED</strong> immediately. <strong>No second chance.</strong></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="rule-section">
+                        <h4>🌐 Network Rules</h4>
+                        <ul>
+                            <li><strong>Preferred:</strong> Organizer-provided network</li>
+                            <li>If players use their own network, organizers are <strong>NOT responsible</strong> for:</li>
+                            <li>• Lag</li>
+                            <li>• Ping issues</li>
+                            <li>• Disconnection</li>
+                            <li>⚠️ Complaints related to personal network issues will <strong>NOT</strong> be accepted</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="rule-section">
+                        <h4>⏰ Timing & Discipline</h4>
+                        <ul>
+                            <li>All teams must join the room <strong>on time</strong></li>
+                            <li>⚠️ <strong>Late entry = disqualification</strong></li>
+                            <li>Players must follow:</li>
+                            <li>• Room ID & password instructions</li>
+                            <li>• Match start timing</li>
+                            <li>• Organizer announcements</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="rule-section">
+                        <h4>📋 Organizer's Decision</h4>
+                        <ul>
+                            <li><strong>Organizer's decision will be FINAL</strong></li>
+                            <li>Any misbehavior, abuse, or argument may lead to <strong>direct disqualification</strong></li>
+                        </ul>
+                    </div>
+                </div>` 
+            },
+            iplBidding: { 
+                title: 'IPL Bidding – Rules & Guidelines', 
+                details: `<div class="rules-container">
+                    <div class="rule-section">
+                        <h4>🎯 About the Event</h4>
+                        <p>IPL Bidding is an intense and competitive team-based auction simulation where participants step into the shoes of franchise owners to build their ultimate cricket squad. Teams are given a fixed virtual budget and must strategically bid for players across multiple performance categories.</p>
+                        <p>The event replicates a real-time professional cricket auction environment inspired by the structure of the Indian Premier League. Participants must analyze player value, manage finances, make tactical decisions, and outbid opponents — all under strict time constraints.</p>
+                        <p>Every decision matters. Overspending early may weaken the squad later. Smart planning, quick calculations, and teamwork are the keys to victory. Only the most balanced and strategically built squad will emerge as champions.</p>
+                    </div>
+                    
+                    <div class="rule-section">
+                        <h4>👥 Team Composition</h4>
+                        <ul>
+                            <li>Each team must consist of <strong>3 members</strong></li>
+                            <li>All members must work together to make strategic bidding decisions</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="rule-section">
+                        <h4>💰 Budget & Auction</h4>
+                        <ul>
+                            <li>Every team receives a <strong>fixed virtual auction budget</strong></li>
+                            <li>Teams must build their squad <strong>within the given budget limit</strong></li>
+                            <li>Bidding starts at the announced <strong>base price</strong> and increases as teams compete</li>
+                            <li>Once the auctioneer says <strong>"Sold"</strong>, the decision is <strong>final</strong></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="rule-section">
+                        <h4>🏏 Player Categories</h4>
+                        <ul>
+                            <li>Players will be presented <strong>category-wise</strong>: <strong>A+, A, B, C, D</strong></li>
+                            <li>Each category has different base prices and skill levels</li>
+                            <li>Teams must analyze player value and make tactical decisions</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="rule-section">
+                        <h4>⚖️ Squad Rules</h4>
+                        <ul>
+                            <li><strong>Minimum and maximum squad size rules</strong> must be followed</li>
+                            <li>Teams must balance their squad strategically</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="rule-section">
+                        <h4>⚠️ Important Notes</h4>
+                        <ul>
+                            <li><strong>Judges decision will be final</strong></li>
+                            <li>Any rule violation will lead to <strong>disqualification</strong></li>
+                            <li>Time constraints apply – decisions must be made quickly</li>
+                        </ul>
+                    </div>
+                </div>` 
+            },
+treasureHunt: { 
+                title: 'Treasure Hunt – Rules & Guidelines', 
+                details: `<div class="rules-container">
+                    <div class="rule-section">
+                        <h4>🎯 About the Event</h4>
+                        <p>Treasure Hunt is an engaging and adventurous event designed to promote teamwork, logical thinking, and coordination among participants. During the event, the campus will transform into a trail of hidden clues, where each solved clue leads to the next location, guiding participants step by step toward the final treasure. The challenge encourages sharp observation, effective communication, and strategic problem-solving skills. Success depends not only on speed but also on accuracy and collaboration. The team that successfully follows the clues and discovers the final treasure will be declared the winner, making the event both competitive and memorable for all participants.</p>
+                    </div>
+                    
+                    <div class="rule-section">
+                        <h4>👥 Participation</h4>
+                        <ul>
+                            <li>Each team must consist of <strong>exactly 3 members</strong></li>
+                            <li>No changes allowed after the game starts</li>
+                            <li>Only 15 Slots are available for registration</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="rule-section">
+                        <h4>📋 Rules</h4>
+                        <ul>
+                            <li>Follow the clues in order and do not skip any step</li>
+                            <li>Do not use mobile phones or seek outside help during the hunt</li>
+                            <li>Do not remove, damage, or hide clues; respect other teams</li>
+                            <li>Follow safety instructions at all times</li>
+                        </ul>
+                        <p class="warning">⚠ Breaking rules may lead to disqualification. Judges decisions are final and binding.</p>
+                    </div>
+                </div>` 
+            },
+debugging: { 
+                title: 'Debugging Competition – Rules & Guidelines', 
+                details: `<div class="rules-container">
+                    <div class="rule-section">
+                        <h4>🎯 About the Event</h4>
+                        <p>Debugging Competition tests your ability to identify and fix errors in code under pressure. Participants will work on programs containing intentional syntax, logical, or runtime errors. The goal is to correct the bugs while adhering to strict rules and produce output that matches exactly.</p>
+                    </div>
+                    
+                    <div class="rule-section">
+                        <h4>⏱ Time Limit Rule</h4>
+                        <ul>
+                            <li>Each team will be given <strong>15–20 minutes</strong> to debug the problems</li>
+                            <li>20 debugging MCQ's per round</li>
+                            <li>Each question contains intentional syntax, logical, or runtime errors</li>
+                            <li>Submission after time ends will not be accepted</li>
+                        </ul>
+                        <p class="warning">⚠ Tests pressure handling and real-time problem-solving ability.</p>
+                    </div>
+                    
+                    <div class="rule-section">
+                        <h4>🚫 No Internet / No AI Rule</h4>
+                        <ul>
+                            <li>Participants are <strong>NOT allowed</strong> to use:</li>
+                            <li>• Internet</li>
+                            <li>• ChatGPT or any AI tools</li>
+                            <li>• Stack Overflow</li>
+                            <li>• External code editors (if restricted)</li>
+                            <li><strong>Allowed:</strong></li>
+                            <li>• Offline IDE (Eclipse, VS Code, IntelliJ, etc.)</li>
+                            <li>• Compiler</li>
+                            <li>• Built-in documentation (optional)</li>
+                        </ul>
+                        <p class="warning">⚠ Ensures fair competition and checks actual debugging skills.</p>
+                    </div>
+                    
+                    <div class="rule-section">
+                        <h4>🔧 No Changing Logic Rule</h4>
+                        <ul>
+                            <li>Participants must <strong>fix only errors</strong>, not rewrite the entire program</li>
+                            <li>They should correct syntax, logical, or runtime errors</li>
+                            <li><strong>Major logic modification</strong> will lead to disqualification or marks deduction</li>
+                        </ul>
+                        <p class="warning">⚠ Debugging means fixing — not redesigning.</p>
+                    </div>
+                    
+                    <div class="rule-section">
+                        <h4>✅ Output Must Match Exactly</h4>
+                        <ul>
+                            <li>Program output must match the <strong>expected output exactly</strong></li>
+                            <li>Case-sensitive (if programming language requires)</li>
+                            <li>Format matters (spacing, punctuation)</li>
+                            <li>Extra print statements → marks deduction</li>
+                        </ul>
+                        <p class="warning">⚠ Checks attention to detail.</p>
+                    </div>
+                    
+                    <div class="rule-section">
+                        <h4>👥 Team Formation Rule</h4>
+                        <ul>
+<li>Each team must consist of <strong>3 members</strong></li>
+                            <li>Cross-college teams allowed (optional)</li>
+                            <li>One laptop per team</li>
+                        </ul>
+                        <p class="warning">⚠ Encourages teamwork but prevents crowd coding.</p>
+                    </div>
+                    
+                    <div class="rule-section">
+                        <h4>🏆 Tie-Breaker Rule</h4>
+                        <ul>
+                            <li>If two teams get equal marks:</li>
+                            <li>• Earlier submission wins</li>
+                            <li>• Fewer compilation attempts wins</li>
+                            <li>• Bonus surprise debugging question (5 minutes)</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="rule-section">
+                        <h4>📊 Marking Criteria</h4>
+                        <ul>
+                            <li>Correct bug fixes</li>
+                            <li>Output accuracy</li>
+                            <li>Time taken to complete</li>
+                            <li>Bonus: First correct submission gets extra points</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="rule-section">
+                        <h4>🔄 Competition Structure</h4>
+                        <ul>
+                            <li><strong>ROUND 1 – Preliminary Round (EASY)</strong></li>
+                            <li>• Purpose: Filter basic debugging skills</li>
+                            <li>• Format: 20 MCQ's debugging </li>
+                            <li>• Mostly syntax errors + small logical mistakes</li>
+                            <li>• Time: 15-20 minutes</li>
+                            <li>• Selection: Top 40% or Top 10 teams</li>
+                        </ul>
+                        <ul>
+                            <li><strong>ROUND 2 – Intermediate Round (MEDIUM)</strong></li>
+                            <li>• Purpose: Test real debugging ability</li>
+                            <li>• Format: Only 1 drbugging Problem</li>
+                            <li>• Mixed errors (syntax + logical + runtime)</li>
+                            <li>• Edge cases included</li>
+                            <li>• Time: 15-20 minutes(time against race)</li>
+                            <li>• Add twist: Hidden test cases, Output formatting strict</li>
+                            <li>• Selection: Select Top 5 teams</li>
+                        </ul>
+                        <ul>
+                            <li><strong>ROUND 3 – Final Round (HARD)</strong></li>
+                            <li>• Purpose: Find the best debugger</li>
+                            <li>• Format: 1 Hard debugging question </li>
+                            <li>• Examples: Bug in login system, Bug in bank transaction system, Bug in sorting/search algorithm, Large code with multiple layered errors</li>
+                            <li>• Time: 15-20 minutes(time against race)</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="rule-section">
+                        <h4>⚠️ Important Notes</h4>
+                        <ul>
+                            <li><strong>Judges decision will be final</strong></li>
+                            <li>Any rule violation will lead to <strong>disqualification</strong></li>
+                            <li>No plagiarism (checking through manual observation)</li>
+                            <li>Phones must be kept aside</li>
+                            <li>Any misconduct → immediate disqualification</li>
+                            <li>Only provided problem files should be used</li>
+                        </ul>
+                    </div>
+                </div>` 
+            },
+ideathon: { 
+                title: 'Ideathon - Rules & Guidelines', 
+                details: `<div class="rules-container">
+                    <div class="rule-section">
+                        <h4>📝 Event Summary</h4>
+                        <ul>
+                            <li>Problem statements will be distributed randomly at the start of the event</li>
+                            <li>The team leader must come forward and pick a chit containing a problem statement from a bowl</li>
+                            <li>Once selected, the problem statement is final and cannot be exchanged or changed under any circumstances</li>
+                            <li>Each team will be given <strong>20 minutes</strong> to analyse the problem and develop a feasible solution</li>
+                            <li>Time begins immediately after the chit is picked</li>
+                            <li>Teams must clearly write their proposed idea on the paper provided and submit it to the organizers once the time limit ends</li>
+                            <li><strong>After submitting the idea proposal, each team is required to present their idea to the respective judge for 10 minutes per team.</strong></li>
+                            <li>The judges will evaluate the submissions based on criteria such as <strong>innovation, feasibility, clarity, relevance, and overall impact</strong></li>
+                            <li>The decision of the judges will be final</li>
+                            <li>The top two teams will be declared winners and awarded prizes</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="rule-section">
+                        <h4>👥 Team Composition</h4>
+                        <ul>
+<li>Each team must consist of <strong>3 members</strong></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="rule-section">
+                        <h4>📋 Rules & Regulations</h4>
+                        <ul>
+                            <li><strong>Using laptops, phones or any kind of electronic gadgets are strictly prohibited</strong></li>
+                            <li>Participant's phones will be collected during the event to ensure authenticity of solutions</li>
+                            <li>External help, plagiarism, or copying solutions from other teams will result in <strong>immediate disqualification</strong></li>
+                            <li>Teams must submit their final solution <strong>before the deadline</strong> to be considered for evaluation</li>
+                            <li>The decision of the judges will be final and <strong>no disputes are allowed</strong></li>
+                            <li>Any form of misconduct or violation of rules will lead to <strong>disqualification</strong></li>
+                            <li>Participants must follow the instructions given by the coordinators throughout the event</li>
+                        </ul>
+                    </div>
+                </div>` 
+            },
+blindAlgorithm: { 
+                title: 'Mind the Algorithm – Rules & Guidelines', 
+                details: `<div class="rules-container">
+                    <div class="rule-section">
+                        <h4>🎯 About the Event</h4>
+                        <p>Think like a computer, act like a team! Mind the Algorithm is a fast-paced logic challenge where participants transform everyday Tech activities into step-by-step algorithms. Teams are given a real-life task and a shuffled set of action cards. Their mission is to arrange the steps in the correct logical sequence as quickly as possible. The event tests analytical thinking, problem-solving skills, and teamwork while introducing the core idea of algorithmic reasoning in a fun and interactive way. Precision matters — the fastest team with the correct order wins!</p>
+                    </div>
+                    
+                    <div class="rule-section">
+                        <h4>👥 Participation</h4>
+                        <ul>
+                            <li>Each team must consist of <strong>3 members</strong></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="rule-section">
+                        <h4>📋 Rules</h4>
+                        <ul>
+                            <li>Teams receive a real-life scenario with shuffled step cards and must arrange them in the correct logical order</li>
+                            <li><strong>No phones, internet, or outside help</strong> allowed during the event</li>
+                            <li>Once submitted, judges verify the sequence; <strong>incorrect orders receive a time penalty</strong></li>
+                            <li>The fastest team with the correct arrangement wins</li>
+                        </ul>
+                        <p class="warning">⚠ Judges decisions are final and binding.</p>
+                    </div>
+                </div>` 
+            }
+        };
+
+        // Modal Functions
+        function showDetails(event) {
+            const modal = document.getElementById('modal');
+            const title = document.getElementById('modal-title');
+            const details = document.getElementById('modal-details');
+            title.textContent = eventDetails[event].title;
+            // Use innerHTML for hackathon, ideathon, blindAlgorithm, treasureHunt, and imagePrompting to render HTML content, textContent for others
+            if (event === 'hackathon' || event === 'ideathon' || event === 'blindAlgorithm' || event === 'treasureHunt' || event === 'imagePrompting' || event === 'iplBidding' || event === 'websitePrompt' || event === 'debugging' || event === 'startupPitch' || event === 'esports') {
+                details.innerHTML = eventDetails[event].details;
+            } else {
+                details.textContent = eventDetails[event].details;
+            }
+            modal.style.display = 'block';
+        }
+
+        function closeModal() {
+            document.getElementById('modal').style.display = 'none';
+        }
+
+        // Countdown Timer (only run if countdown elements exist)
+        const eventDate = new Date('March 24, 2026 10:00:00').getTime();
+        const daysEl = document.getElementById('days');
+        const hoursEl = document.getElementById('hours');
+        const minutesEl = document.getElementById('minutes');
+        const secondsEl = document.getElementById('seconds');
+        const countdownEl = document.getElementById('countdown');
+        
+        function updateCountdown() {
+            // Only proceed if countdown elements exist on this page
+            if (!daysEl || !hoursEl || !minutesEl || !secondsEl) return;
+            
+            const now = new Date().getTime();
+            const distance = eventDate - now;
+            
+            if (distance < 0) {
+                if (countdownEl) {
+                    countdownEl.innerHTML = '<p style="font-size: 1.5rem; color: var(--accent-cyan);">Event Started!</p>';
+                }
+                return;
+            }
+            
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+            
+            daysEl.textContent = days.toString().padStart(2, '0');
+            hoursEl.textContent = hours.toString().padStart(2, '0');
+            minutesEl.textContent = minutes.toString().padStart(2, '0');
+            secondsEl.textContent = seconds.toString().padStart(2, '0');
+        }
+        
+        // Only start countdown if elements exist
+        if (daysEl && hoursEl && minutesEl && secondsEl) {
+            setInterval(updateCountdown, 1000);
+            updateCountdown();
+        }
+        
+        // Mobile Menu Toggle
+        const mobileToggle = document.getElementById('mobileToggle');
+        const navMenu = document.getElementById('navMenu');
+        
+        mobileToggle.addEventListener('click', () => {
+            mobileToggle.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+        
+        // Close menu when clicking a link
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileToggle.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        });
+        
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('.header');
+            if (window.scrollY > 50) {
+                header.style.background = 'rgba(10, 22, 40, 0.98)';
+                header.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.3)';
+            } else {
+                header.style.background = 'rgba(10, 22, 40, 0.95)';
+                header.style.boxShadow = 'none';
+            }
+        });
+        
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('modal');
+            if (event.target == modal) {
+                modal.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>

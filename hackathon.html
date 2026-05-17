@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://www.gstatic.com https://www.googletagmanager.com 'unsafe-inline'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://*.firebaseio.com https://*.googleapis.com https://www.gstatic.com;">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="X-XSS-Protection" content="1; mode=block">
+    <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hackathon - AURISTRA'26 – Symposium 2026</title>
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="stylesheet" href="assets/css/home.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Announcement Bar -->
+    <div class="announcement-bar alert-bar" id="announcementBar">
+        <div class="announcement-wrapper">
+            <div class="announcement-track">
+                <div class="announcement-content">
+                    <div class="announcement-item highlight">
+                        <span class="announcement-label alert-label">⚠️ Alert:</span>
+                        <span class="announcement-date alert-date">Registration Slots Filling Fast!</span>
+                        <span class="announcement-label alert-label">Symposium registration last date:</span>
+                        <span class="announcement-date alert-date deadline-date">March 20</span>
+                        <span class="announcement-label alert-label">Hackathon registration last date:</span>
+                        <span class="announcement-date alert-date deadline-date">March 16</span>
+                    </div>
+                </div>
+                <div class="announcement-content">
+                    <div class="announcement-item highlight">
+                        <span class="announcement-label alert-label">⚠️ Alert:</span>
+                        <span class="announcement-date alert-date">Registration Slots Filling Fast!</span>
+                        <span class="announcement-label alert-label">Symposium registration last date:</span>
+                        <span class="announcement-date alert-date deadline-date">March 20</span>
+                        <span class="announcement-label alert-label">Hackathon registration last date:</span>
+                        <span class="announcement-date alert-date deadline-date">March 16</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        .announcement-bar.alert-bar {
+            background: linear-gradient(135deg, #00d4ff 0%, #00b4a0 50%, #00d4ff 100%) !important;
+            position: fixed !important;
+            top: 0 !important;
+            left: 0 !important;
+            right: 0 !important;
+            z-index: 1001 !important;
+            padding: 6px 0 6px 0 !important;
+            min-height: auto !important;
+            overflow: hidden !important;
+        }
+        .announcement-wrapper {
+            overflow: hidden !important;
+            width: 100% !important;
+            display: block !important;
+        }
+        .announcement-track {
+            display: flex !important;
+            width: max-content !important;
+            animation: scroll-announcement 25s linear infinite !important;
+        }
+        .announcement-bar:hover .announcement-track {
+            animation-play-state: paused !important;
+        }
+        .announcement-content {
+            display: flex !important;
+            flex-shrink: 0 !important;
+            padding-right: 60px !important;
+        }
+        .announcement-item.highlight {
+            display: flex !important;
+            flex-wrap: nowrap !important;
+            align-items: center !important;
+            gap: 8px !important;
+            flex-shrink: 0 !important;
+        }
+        .alert-label {
+            color: rgba(10, 22, 40, 0.95) !important;
+            font-weight: 600 !important;
+            font-size: 0.85rem !important;
+        }
+        .alert-date {
+            background: rgba(10, 22, 40, 0.25) !important;
+            border-color: #00f0ff !important;
+            color: #0a1628 !important;
+            text-shadow: 0 0 10px rgba(0, 240, 255, 0.3) !important;
+            font-size: 0.85rem !important;
+            padding: 3px 10px !important;
+            flex-shrink: 0 !important;
+        }
+        .deadline-date {
+            background: rgba(10, 22, 40, 0.4) !important;
+            font-size: 0.95rem !important;
+            font-weight: 700 !important;
+            box-shadow: 0 0 15px rgba(0, 212, 255, 0.5), inset 0 0 10px rgba(0, 240, 255, 0.2) !important;
+            border: 1px solid #00f0ff !important;
+            color: #0a1628 !important;
+            text-shadow: 0 0 8px rgba(0, 240, 255, 0.5) !important;
+            animation: glow-pulse 2s ease-in-out infinite !important;
+        }
+        @keyframes glow-pulse {
+            0%, 100% { box-shadow: 0 0 15px rgba(0, 212, 255, 0.5), inset 0 0 10px rgba(0, 240, 255, 0.2); }
+            50% { box-shadow: 0 0 25px rgba(0, 212, 255, 0.8), inset 0 0 15px rgba(0, 240, 255, 0.4); }
+        }
+        @keyframes scroll-announcement {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .header { top: 36px !important; }
+        .hero { padding-top: calc(120px + var(--spacing-lg)) !important; }
+        @media (max-width: 768px) {
+            .announcement-bar.alert-bar { padding: 6px 0 6px 0 !important; }
+            .announcement-track { animation: scroll-announcement-mobile 10s linear infinite !important; }
+            .announcement-content { padding-right: 50px !important; width: max-content !important; }
+            .announcement-item.highlight { gap: 8px !important; flex-wrap: nowrap !important; white-space: nowrap !important; }
+            .alert-label { font-size: 0.75rem !important; font-weight: 600 !important; white-space: nowrap !important; }
+            .alert-date { font-size: 0.8rem !important; padding: 3px 8px !important; white-space: nowrap !important; }
+            .deadline-date { font-size: 0.85rem !important; font-weight: 700 !important; padding: 4px 10px !important; letter-spacing: 0.3px !important; white-space: nowrap !important; }
+            .header { top: 38px !important; }
+            .hero { padding-top: calc(100px + var(--spacing-md)) !important; }
+        }
+        @media (max-width: 480px) {
+            .announcement-bar.alert-bar { padding: 5px 0 5px 0 !important; }
+            .announcement-track { animation: scroll-announcement-mobile 12s linear infinite !important; }
+            .announcement-content { padding-right: 40px !important; width: max-content !important; }
+            .announcement-item.highlight { gap: 5px !important; flex-wrap: nowrap !important; white-space: nowrap !important; }
+            .alert-label { font-size: 0.65rem !important; font-weight: 600 !important; white-space: nowrap !important; }
+            .alert-date { font-size: 0.7rem !important; padding: 2px 6px !important; white-space: nowrap !important; }
+            .deadline-date { font-size: 0.75rem !important; font-weight: 700 !important; padding: 3px 8px !important; letter-spacing: 0.2px !important; display: inline-block !important; white-space: nowrap !important; }
+            .header { top: 36px !important; }
+            .hero { padding-top: calc(90px + var(--spacing-sm)) !important; }
+        }
+        @keyframes scroll-announcement-mobile {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+    </style>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-inner">
+            <a href="home.html" class="header-logo">
+                <span class="logo-text">AURISTRA'<span>26</span></span>
+            </a>
+            
+            <nav class="nav-menu" id="navMenu">
+                <a href="home.html" class="nav-link">Home</a>
+                <a href="events.html" class="nav-link">Events</a>
+                <a href="hackathon.html" class="nav-link active">Hackathon</a>
+                <a href="schedule.html" class="nav-link">Schedule</a>
+                <a href="prizes.html" class="nav-link">Prizes</a>
+                <a href="facilities.html" class="nav-link">Facilities</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+                <a href="registration.html" class="nav-link nav-cta">Register</a>
+            </nav>
+            
+            <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">March 24-26, 2026 • Takshashila University</div>
+            <h1 class="hero-title">48 Hours Hackathon</h1>
+            <p class="hero-subtitle">Code. Create. Conquer.</p>
+            <p class="hero-org">School of Computational Engineering and Faculty of Engineering and Technology</p>
+            
+            
+
+            
+            <div class="hero-cta">
+                <a href="registration.html" class="btn btn-primary">
+                    Register Now
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                </a>
+                <a href="schedule.html" class="btn btn-secondary">View Schedule</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hackathon Details -->
+    <section class="section" id="details">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Hackathon Details</h2>
+                <p class="section-subtitle">The ultimate coding challenge awaits</p>
+            </div>
+            
+            <div class="hackathon-card">
+                <div class="hackathon-info">
+                    <h3>About the Hackathon</h3>
+                    <p>Join us for an exhilarating 48-hour hackathon where innovation meets implementation. Collaborate with like-minded peers, tackle real-world problems, and compete for prizes worth ₹10,000. This is your chance to showcase your coding skills, build innovative solutions, and network with industry professionals.</p>
+                    <p><strong>Themes:</strong> AI & Machine Learning, Sustainable Technology, Healthcare Innovation, Smart Cities</p>
+                    
+            <div class="hackathon-stats">
+                        <div class="stat">
+                            <div class="stat-value">48</div>
+                            <div class="stat-label">Hours</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">₹10,000</div>
+                            <div class="stat-label">1st Prize</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">3</div>
+                            <div class="stat-label">Members/Team</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">₹15,500</div>
+                            <div class="stat-label">Total Prizes</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="hackathon-cta">
+                    <a href="registration.html" class="btn btn-primary">
+                        Register Your Team
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rules Section -->
+    <section class="section highlights" id="rules">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Rules & Guidelines</h2>
+                <p class="section-subtitle">Please read carefully before registering</p>
+            </div>
+            
+            <div class="highlights-grid">
+                <div class="highlight-card">
+                    <div class="highlight-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                            <circle cx="9" cy="7" r="4"/>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                        </svg>
+                    </div>
+                    <h3>Team Composition</h3>
+                    <p>3 Members per team. Team members can be from the same institutions.</p>
+                </div>
+                
+                <div class="highlight-card">
+                    <div class="highlight-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <polyline points="12 6 12 12 16 14"/>
+                        </svg>
+                    </div>
+                    <h3>48-Hour Period</h3>
+                    <p>The hackathon runs for 48 hours continuously. Submissions must be made before the deadline.</p>
+                </div>
+                
+                <div class="highlight-card">
+                    <div class="highlight-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+                        </svg>
+                    </div>
+                    <h3>Original Work</h3>
+                    <p>All code must be original and open-source. Plagiarism will result in disqualification.</p>
+                </div>
+                
+                <div class="highlight-card">
+                    <div class="highlight-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                            <polyline points="17 8 12 3 7 8"/>
+                            <line x1="12" y1="3" x2="12" y2="15"/>
+                        </svg>
+                    </div>
+                    <h3>Submission</h3>
+                    <p>Submit via the online portal with demo video and source code repository links.</p>
+                </div>
+                
+                <div class="highlight-card">
+                    <div class="highlight-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                        </svg>
+                    </div>
+                    <h3>Judging Criteria</h3>
+                    <p>Judged on Innovation, Technical Implementation, Feasibility, and Real-world Impact.</p>
+                </div>
+                
+                <div class="highlight-card">
+                    <div class="highlight-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="2" y="7" width="20" height="14" rx="2" ry="2"/>
+                            <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+                        </svg>
+                    </div>
+                    <h3>Prizes</h3>
+                    <p>1st Prize: ₹10,000 | 2nd Prize: ₹4,000 | 3rd Prize: ₹1,500</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Facilities Section -->
+    <section class="section" id="facilities">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Facilities Provided</h2>
+                <p class="section-subtitle">We've got you covered</p>
+            </div>
+            
+            <div class="workshops-grid">
+                <div class="workshop-card">
+                    <span class="workshop-date">7:00 AM</span>
+                    <h4>Breakfast</h4>
+                    <p>Start your day with a wholesome breakfast</p>
+                </div>
+                
+                <div class="workshop-card">
+                    <span class="workshop-date">12:00 PM</span>
+                    <h4>Lunch</h4>
+                    <p>Refuel with delicious lunch</p>
+                </div>
+                
+                <div class="workshop-card">
+                    <span class="workshop-date">5:00 PM</span>
+                    <h4>Snacks</h4>
+                    <p>Evening snacks to keep you going</p>
+                </div>
+                
+                <div class="workshop-card">
+                    <span class="workshop-date">8:00 PM</span>
+                    <h4>Dinner</h4>
+                    <p>Hearty dinner for the night owls</p>
+                </div>
+                
+                <div class="workshop-card">
+                    <span class="workshop-date">10:00 PM</span>
+                    <h4>Midnight Snacks</h4>
+                    <p>Power through with midnight treats</p>
+                </div>
+                
+                <div class="workshop-card">
+                    <span class="workshop-date">All Day</span>
+                    <h4>Tea & Coffee</h4>
+                    <p>Stay energized with unlimited beverages</p>
+                </div>
+                
+                <div class="workshop-card">
+                    <span class="workshop-date">10:00 AM</span>
+                    <h4>Morning Snacks</h4>
+                    <p>Light refreshments to start fresh</p>
+                </div>
+                
+                <div class="workshop-card">
+                    <span class="workshop-date">Goodies</span>
+                    <h4>Takshashila Kit</h4>
+                    <p>Book, Pen, and File with university branding</p>
+                </div>
+            </div>
+            
+            <div class="text-center mt-2">
+                <a href="registration.html" class="btn btn-primary">
+                    Register for Hackathon
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-section">
+                <h4>AURISTRA'26</h4>
+                <p>A National Level Technical Symposium</p>
+<p>School of Computational Engineering and Faculty of Engineering and Technology</p>
+                <p>Takshashila University</p>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <a href="events.html">Events</a>
+                <a href="schedule.html">Schedule</a>
+                <a href="registration.html">Registration</a>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Location</h4>
+                <p>Takshashila University</p>
+                <p>Tindivanam Taluk, Ongur</p>
+                <p>Tamil Nadu 604305</p>
+                <a href="https://www.google.com/maps/place/Takshashila+University,+Tindivanam+Taluk,+Ongur,+Tamil+Nadu+604305/data=!4m2!3m1!1s0x3a531501c8620677:0x57511cc958199077!17m2!4m1!1e3!18m1!1e1?utm_source=mstt_1&entry=gps&coh=192189&g_ep=CAESBjI2LjYuMRgAINeCAyqeASw5NDI2NzcyNyw5NDI5MjE5NSw5NDI5OTUzMiwxMDA3OTY0OTgsMTAwNzk3NzU3LDEwMDc5NjUzMSw5NDI4NDQ5MCw5NDI4MDU3Niw5NDIwNzM5NCw5NDIwNzUwNiw5NDIwODUwNiw5NDIxODY1Myw5NDIyOTgzOSw5NDI3NTE2OCw5NDI3OTYxOSwxMDA3OTE0ODMsMTAwNzk2MTkzQgJJTg%3D%3D&skid=2a5cadac-74b7-4f59-9ef6-1099f1d95212&g_st=aw%0A" target="_blank" rel="noopener noreferrer" class="maps-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                        <circle cx="12" cy="10" r="3"/>
+                    </svg>
+                    View on Google Maps
+                </a>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2026 AURISTRA Symposium. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Countdown Timer (only run if countdown elements exist)
+        const eventDate = new Date('March 24, 2026 10:00:00').getTime();
+        const daysEl = document.getElementById('days');
+        const hoursEl = document.getElementById('hours');
+        const minutesEl = document.getElementById('minutes');
+        const secondsEl = document.getElementById('seconds');
+        const countdownEl = document.getElementById('countdown');
+        
+        function updateCountdown() {
+            // Only proceed if countdown elements exist on this page
+            if (!daysEl || !hoursEl || !minutesEl || !secondsEl) return;
+            
+            const now = new Date().getTime();
+            const distance = eventDate - now;
+            
+            if (distance < 0) {
+                if (countdownEl) {
+                    countdownEl.innerHTML = '<p style="font-size: 1.5rem; color: var(--accent-cyan);">Event Started!</p>';
+                }
+                return;
+            }
+            
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+            
+            daysEl.textContent = days.toString().padStart(2, '0');
+            hoursEl.textContent = hours.toString().padStart(2, '0');
+            minutesEl.textContent = minutes.toString().padStart(2, '0');
+            secondsEl.textContent = seconds.toString().padStart(2, '0');
+        }
+        
+        // Only start countdown if elements exist
+        if (daysEl && hoursEl && minutesEl && secondsEl) {
+            setInterval(updateCountdown, 1000);
+            updateCountdown();
+        }
+        
+        // Mobile Menu Toggle
+        const mobileToggle = document.getElementById('mobileToggle');
+        const navMenu = document.getElementById('navMenu');
+        
+        mobileToggle.addEventListener('click', () => {
+            mobileToggle.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+        
+        // Close menu when clicking a link
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileToggle.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        });
+        
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('.header');
+            if (window.scrollY > 50) {
+                header.style.background = 'rgba(10, 22, 40, 0.98)';
+                header.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.3)';
+            } else {
+                header.style.background = 'rgba(10, 22, 40, 0.95)';
+                header.style.boxShadow = 'none';
+            }
+        });
+    </script>
+</body>
+</html>

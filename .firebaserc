@@ -1,0 +1,15 @@
+{
+  "projects": {
+    "default": "auristra26"
+  },
+  "targets": {
+    "auristra26": {
+      "hosting": {
+        "main": [
+          "auristra26"
+        ]
+      }
+    }
+  },
+  "etags": {}
+}

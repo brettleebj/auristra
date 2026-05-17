@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <rect fill="#0a1628" width="200" height="200"/>
+  <rect fill="none" stroke="#00d4ff" stroke-width="2" x="20" y="20" width="160" height="160" rx="5"/>
+  <!-- QR Code pattern simulation -->
+  <rect fill="#00d4ff" x="35" y="35" width="25" height="25"/>
+  <rect fill="#00d4ff" x="70" y="35" width="25" height="25"/>
+  <rect fill="#00d4ff" x="105" y="35" width="25" height="25"/>
+  <rect fill="#00d4ff" x="140" y="35" width="25" height="25"/>
+  
+  <rect fill="#00d4ff" x="35" y="70" width="25" height="25"/>
+  <rect fill="#00d4ff" x="35" y="105" width="25" height="25"/>
+  <rect fill="#00d4ff" x="35" y="140" width="25" height="25"/>
+  
+  <rect fill="#00d4ff" x="70" y="70" width="25" height="25"/>
+  <rect fill="#00d4ff" x="70" y="105" width="25" height="25"/>
+  <rect fill="#00d4ff" x="70" y="140" width="25" height="25"/>
+  
+  <rect fill="#00d4ff" x="105" y="70" width="25" height="25"/>
+  <rect fill="#00d4ff" x="105" y="105" width="25" height="25"/>
+  <rect fill="#00d4ff" x="105" y="140" width="25" height="25"/>
+  
+  <rect fill="#00d4ff" x="140" y="70" width="25" height="25"/>
+  <rect fill="#00d4ff" x="140" y="105" width="25" height="25"/>
+  <rect fill="#00d4ff" x="140" y="140" width="25" height="25"/>
+  
+  <!-- Corner markers -->
+  <rect fill="none" stroke="#00d4ff" stroke-width="4" x="30" y="30" width="45" height="45"/>
+  <rect fill="none" stroke="#00d4ff" stroke-width="4" x="125" y="30" width="45" height="45"/>
+  <rect fill="none" stroke="#00d4ff" stroke-width="4" x="30" y="125" width="45" height="45"/>
+  
+  <text x="50%" y="185" fill="#00d4ff" text-anchor="middle" font-size="10" font-family="Arial, sans-serif">Scan for UPI Payment</text>
+</svg>

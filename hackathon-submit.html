@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://www.gstatic.com 'unsafe-inline'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://*.firebaseio.com https://*.googleapis.com;">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="X-Frame-Options" content="DENY">
+    <meta http-equiv="X-XSS-Protection" content="1; mode=block">
+    <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hackathon Submission - AURISTRA'26 – Symposium 2026</title>
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="stylesheet" href="assets/css/home.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        .form-group {
+            margin-bottom: 25px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--accent-cyan);
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            background: var(--background-card);
+            color: var(--text-primary);
+            font-size: 16px;
+            transition: all var(--transition-normal);
+            font-family: var(--font-primary);
+        }
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.2);
+            background: rgba(255, 255, 255, 0.08);
+        }
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+        .success-message {
+            display: none;
+            text-align: center;
+            padding: 40px;
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.1), rgba(0, 180, 160, 0.1));
+            border-radius: 16px;
+            border: 1px solid var(--accent-cyan);
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        .success-message h3 {
+            color: var(--accent-cyan);
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+        .success-message p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+        .registration-card {
+            background: var(--background-card);
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 40px;
+            border: 1px solid var(--border-color);
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .verification-section {
+            background: rgba(0, 212, 255, 0.05);
+            padding: 25px;
+            border-radius: 16px;
+            margin-bottom: 30px;
+            border: 1px solid var(--border-color);
+        }
+        .verification-section h4 {
+            color: var(--accent-cyan);
+            margin-top: 0;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+        .submission-section {
+            background: rgba(0, 212, 255, 0.05);
+            padding: 25px;
+            border-radius: 16px;
+            margin-bottom: 30px;
+            border: 1px solid var(--border-color);
+        }
+        .submission-section h4 {
+            color: var(--accent-cyan);
+            margin-top: 0;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+        .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        .checkbox-item {
+            display: flex;
+            align-items: flex-start;
+            background: var(--background-card);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 15px;
+            transition: all var(--transition-normal);
+        }
+        .checkbox-item:hover {
+            border-color: var(--accent-cyan);
+            background: rgba(0, 212, 255, 0.05);
+        }
+        .checkbox-item input[type="checkbox"] {
+            margin-right: 12px;
+            width: 18px;
+            height: 18px;
+            accent-color: var(--accent-cyan);
+            margin-top: 2px;
+        }
+        .checkbox-item label {
+            margin: 0;
+            font-weight: normal;
+            cursor: pointer;
+            color: var(--text-primary);
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+        .anti-fraud {
+            color: #ff6b6b;
+            font-weight: 600;
+            font-size: 0.8rem;
+            background: rgba(255, 107, 107, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 107, 107, 0.3);
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-inner">
+            <a href="home.html" class="header-logo">
+                <span class="logo-text">AURISTRA'<span>26</span></span>
+            </a>
+
+            <nav class="nav-menu" id="navMenu">
+                <a href="home.html" class="nav-link">Home</a>
+                <a href="events.html" class="nav-link">Events</a>
+                <a href="hackathon.html" class="nav-link">Hackathon</a>
+                <a href="schedule.html" class="nav-link">Schedule</a>
+                <a href="prizes.html" class="nav-link">Prizes</a>
+                <a href="facilities.html" class="nav-link">Facilities</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+                <a href="registration.html" class="nav-link nav-cta">Register</a>
+            </nav>
+
+            <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">March 24-26, 2026 • Takshashila University</div>
+            <h1 class="hero-title">Hackathon Presentation Submission</h1>
+            <p class="hero-subtitle">Upload your final presentation</p>
+            <p class="hero-org">Department of Computational Engineering</p>
+        </div>
+    </section>
+
+    <!-- Submission Section -->
+    <section class="section" id="submission">
+        <div class="container" style="max-width: 800px;">
+            <div class="section-header">
+                <h2 class="section-title">Presentation Submission</h2>
+                <p class="section-subtitle">This page is only for teams who have completed registration. Enter your registered Team Name correctly.</p>
+            </div>
+
+            <!-- Submission Form -->
+            <div class="registration-card" id="submissionSection">
+                <form class="submission-form" id="submissionForm">
+
+                    <!-- Team Verification Section -->
+                    <div class="verification-section">
+                        <h4>Team Verification</h4>
+
+                        <div class="form-group">
+                            <label for="teamName">Team Name *</label>
+                            <input type="text" id="teamName" name="teamName" required placeholder="Enter your registered team name">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="leaderEmail">Team Leader Email *</label>
+                            <input type="email" id="leaderEmail" name="leaderEmail" required placeholder="Enter team leader email">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="leaderPhone">Team Leader Phone Number *</label>
+                            <input type="tel" id="leaderPhone" name="leaderPhone" required placeholder="+91 98765 43210">
+                        </div>
+                    </div>
+
+                    <!-- Submission Section -->
+                    <div class="submission-section">
+                        <h4>Select Problem Statement & Upload Presentation</h4>
+
+                        <!-- Select Problem Statement -->
+                        <div class="form-group">
+                            <label for="problemStatement">Select Your Problem Statement *</label>
+                            <select id="problemStatement" name="problemStatement" required>
+                                <option value="">▼ Select Problem Statement</option>
+                                <option value="PS-01">PS-01 – Smart Campus Automation</option>
+                                <option value="PS-02">PS-02 – AI-Based Waste Management</option>
+                                <option value="PS-03">PS-03 – Smart Healthcare Monitoring</option>
+                                <option value="PS-04">PS-04 – Cybersecurity Threat Detection</option>
+                                <option value="PS-05">PS-05 – Sustainable Energy Management</option>
+                            </select>
+                        </div>
+
+                        <!-- Upload Presentation -->
+                        <div class="form-group">
+                            <label for="presentation">Upload Your Presentation *</label>
+                            <input type="file" id="presentation" name="presentation" accept=".ppt,.pptx,.pdf" required>
+                            <small style="color: var(--text-secondary); font-size: 0.8rem; display: block; margin-top: 5px;">
+                                Allowed Formats: .ppt, .pptx, .pdf | Max file size: 10 MB
+                            </small>
+                        </div>
+
+                        <!-- Declaration Checkbox -->
+                        <div class="checkbox-group">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="finalSubmission" name="finalSubmission" required>
+                                <label for="finalSubmission">We confirm this is our final submission</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="singleSubmission" name="singleSubmission" required>
+                                <label for="singleSubmission">Only one submission per team</label>
+                            </div>
+                        </div>
+
+                        <!-- Anti-Cheating Rules -->
+                        <div class="anti-fraud">
+                            <p style="margin: 0;">
+                                ⚠️ Only registered teams can submit<br>
+                                ⚠️ Only ONE submission per team<br>
+                                ⚠️ Team Name must match registration<br>
+                                ⚠️ No edits after submission
+                            </p>
+                        </div>
+
+                        <div class="text-center">
+                            <button type="submit" class="btn btn-primary" style="min-width: 250px;">
+                                Submit Presentation
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M5 12h14M12 5l7 7-7 7"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </form>
+
+                <div class="success-message" id="submissionSuccess">
+                    <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="var(--accent-cyan)" stroke-width="2" style="margin-bottom: 20px;">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                        <polyline points="22 4 12 14.01 9 11.01"/>
+                    </svg>
+                    <h3>Presentation Submitted Successfully!</h3>
+                    <p>Team: <strong id="submittedTeamName">TEAM_NAME</strong></p>
+                    <p>Problem Statement: <strong id="submittedPS">PS-XX</strong></p>
+                    <p style="font-size: 0.9rem; color: var(--text-secondary); margin-top: 10px;">Further modifications are not allowed.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-section">
+                <h4>AURISTRA'26</h4>
+                <p>A National Level Technical Symposium</p>
+                <p>Department of Computational Engineering</p>
+                <p>Takshashila University</p>
+            </div>
+
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <a href="events.html">Events</a>
+                <a href="schedule.html">Schedule</a>
+                <a href="registration.html">Registration</a>
+            </div>
+
+            <div class="footer-section">
+                <h4>Location</h4>
+                <p>Takshashila University</p>
+                <p>Tindivanam Taluk, Ongur</p>
+                <p>Tamil Nadu 604305</p>
+                <a href="https://www.google.com/maps/place/Takshashila+University,+Tindivanam+Taluk,+Ongur,+Tamil+Nadu+604305/data=!4m2!3m1!1s0x3a531501c8620677:0x57511cc958199077!17m2!4m1!1e3!18m1!1e1?utm_source=mstt_1&entry=gps&coh=192189&g_ep=CAESBjI2LjYuMRgAINeCAyqeASw5NDI2NzcyNyw5NDI5MjE5NSw5NDI5OTUzMiwxMDA3OTY0OTgsMTAwNzk3NzU3LDEwMDc5NjUzMSw5NDI4NDQ5MCw5NDI4MDU3Niw5NDIwNzM5NCw5NDIwNzUwNiw5NDIwODUwNiw5NDIxODY1Myw5NDIyOTgzOSw5NDI3NTE2OCw5NDI3OTYxOSwxMDA3OTE0ODMsMTAwNzk2MTkzQgJJTg%3D%3D&skid=2a5cadac-74b7-4f59-9ef6-1099f1d95212&g_st=aw%0A" target="_blank" rel="noopener noreferrer" class="maps-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                        <circle cx="12" cy="10" r="3"/>
+                    </svg>
+                    View on Google Maps
+                </a>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 AURISTRA Symposium. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script type="module" src="assets/js/firebase-registration.js"></script>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileToggle = document.getElementById('mobileToggle');
+        const navMenu = document.getElementById('navMenu');
+
+        mobileToggle.addEventListener('click', () => {
+            mobileToggle.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+
+        // Close menu when clicking a link
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileToggle.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        });
+
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('.header');
+            if (window.scrollY > 50) {
+                header.style.background = 'rgba(10, 22, 40, 0.98)';
+                header.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.3)';
+            } else {
+                header.style.background = 'rgba(10, 22, 40, 0.95)';
+                header.style.boxShadow = 'none';
+            }
+        });
+
+        // Form submission - using Firebase functions from firebase-registration.js
+        document.getElementById('submissionForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            // Call the Firebase submission handler from firebase-registration.js
+            if (window.handleSubmissionFormSubmit) {
+                window.handleSubmissionFormSubmit(e, 'submission');
+            } else {
+                console.error('Firebase submission handler not available');
+                alert('Firebase not initialized. Please refresh the page.');
+            }
+        });
+
+        // Expose the submission handler globally
+        window.handleSubmissionFormSubmit = window.handleSubmissionFormSubmit || function(e, eventType) {
+            // This will be overridden by the module script
+            console.log('Submission handler not yet loaded');
+        };
+    </script>
+</body>
+</html>

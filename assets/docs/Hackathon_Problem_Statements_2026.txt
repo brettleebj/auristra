@@ -1,0 +1,21 @@
+Hackathon Problem Statements 2026
+
+PS-01: Smart Campus Automation
+Description: Develop an intelligent system to automate campus operations including smart lighting, attendance tracking, and resource management using IoT sensors and AI algorithms.
+Expected Outcome: A prototype system that reduces energy consumption by 30% and improves operational efficiency.
+
+PS-02: AI-Based Waste Management
+Description: Create an AI-powered solution for smart waste collection, sorting, and recycling using computer vision and machine learning to optimize waste management processes.
+Expected Outcome: An application that can classify waste types with 95% accuracy and suggest optimal collection routes.
+
+PS-03: Smart Healthcare Monitoring
+Description: Build a wearable device or mobile app for real-time health monitoring, early disease detection, and personalized health recommendations using sensor data and AI.
+Expected Outcome: A health monitoring system that can predict potential health issues with 85% accuracy.
+
+PS-04: Cybersecurity Threat Detection
+Description: Develop an advanced cybersecurity system that can detect, analyze, and respond to cyber threats in real-time using machine learning and behavioral analysis.
+Expected Outcome: A threat detection engine that identifies 90% of cyber attacks before they cause damage.
+
+PS-05: Sustainable Energy Management
+Description: Design a smart energy management system for buildings that optimizes energy usage, integrates renewable sources, and provides predictive maintenance using IoT and AI.
+Expected Outcome: An energy management platform that reduces carbon footprint by 40% and operational costs by 25%.

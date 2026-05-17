@@ -1,0 +1,18 @@
+# TODO: Update Organization Names
+
+## Task: Change "Department of Computational Engineering" to "School of Computational Engineering and Faculty of Engineering and Technology"
+
+### Already Updated (2 files):
+- [x] events.html - Already had correct text
+- [x] home.html - Already had correct text
+
+### Files to Update (9 files):
+- [ ] hackathon.html
+- [ ] hackathon-submit.html
+- [ ] registration.html
+- [ ] facilities.html
+- [ ] contact.html
+- [ ] about.html
+- [ ] schedule.html
+- [ ] workshops.html
+- [ ] prizes.html

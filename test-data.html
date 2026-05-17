@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://www.gstatic.com 'unsafe-inline'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://*.firebaseio.com https://*.googleapis.com;">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="X-Frame-Options" content="DENY">
+    <meta http-equiv="X-XSS-Protection" content="1; mode=block">
+    <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Data Creator - AURISTRA'26</title>
+</head>
+<body>
+    <h1>AURISTRA'26 Test Data Creator</h1>
+    <p>This page will populate your Firebase database with sample registration data.</p>
+
+    <button id="createDataBtn">Create Sample Data</button>
+    <div id="status"></div>
+
+    <!-- Firebase SDK -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-app.js";
+        import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyDvGF1NYc_eyNJdbXFOahPt7jO_9WEFz4Y",
+            authDomain: "auristra26.firebaseapp.com",
+            projectId: "auristra26",
+            storageBucket: "auristra26.firebasestorage.app",
+            messagingSenderId: "313304481369",
+            appId: "1:313304481369:web:fd81bf8ed451ad5b683b48"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        document.getElementById('createDataBtn').addEventListener('click', async () => {
+            const status = document.getElementById('status');
+            status.innerHTML = 'Creating sample data...';
+
+            try {
+                // Sample Hackathon Registrations
+                const hackathonData = [
+                    {
+                        teamName: "CodeWarriors",
+                        leaderName: "Rahul Sharma",
+                        leaderPhone: "9876543210",
+                        leaderEmail: "rahul.sharma@example.com",
+                        member2: "Priya Patel",
+                        member3: "Amit Kumar",
+                        college: "IIT Delhi",
+                        transactionId: "HACK001",
+                        paymentStatus: "pending",
+                        pptFileName: "",
+                        amountPaid: 0,
+                        timestamp: serverTimestamp(),
+                        submittedAt: new Date().toISOString()
+                    },
+                    {
+                        teamName: "TechInnovators",
+                        leaderName: "Sneha Reddy",
+                        leaderPhone: "9123456789",
+                        leaderEmail: "sneha.reddy@example.com",
+                        member2: "Vikram Singh",
+                        member3: "Kavita Jain",
+                        college: "BITS Pilani",
+                        transactionId: "HACK002",
+                        paymentStatus: "pending",
+                        pptFileName: "",
+                        amountPaid: 0,
+                        timestamp: serverTimestamp(),
+                        submittedAt: new Date().toISOString()
+                    },
+                    {
+                        teamName: "DigitalDreamers",
+                        leaderName: "Arjun Mehta",
+                        leaderPhone: "8765432109",
+                        leaderEmail: "arjun.mehta@example.com",
+                        member2: "Meera Iyer",
+                        member3: "Rohan Gupta",
+                        college: "NIT Trichy",
+                        transactionId: "HACK003",
+                        paymentStatus: "pending",
+                        pptFileName: "",
+                        amountPaid: 0,
+                        timestamp: serverTimestamp(),
+                        submittedAt: new Date().toISOString()
+                    }
+                ];
+
+                // Sample Symposium Registrations
+                const symposiumData = [
+                    {
+                        name: "Ananya Sharma",
+                        phone: "9876543211",
+                        email: "ananya.sharma@example.com",
+                        college: "Delhi University",
+                        department: "Computer Science",
+                        technicalEvents: ["Website Using Prompt", "Debugging"],
+                        nonTechnicalEvents: ["Startup Pitch"],
+                        transactionId: "SYMP001",
+                        paymentApp: "GPay",
+                        paymentStatus: "paid",
+                        amountPaid: 200,
+                        timestamp: serverTimestamp(),
+                        submittedAt: new Date().toISOString()
+                    },
+                    {
+                        name: "Karan Singh",
+                        phone: "9123456780",
+                        email: "karan.singh@example.com",
+                        college: "JNU Delhi",
+                        department: "Information Technology",
+                        technicalEvents: ["Blind the Algorithm", "Image Prompting"],
+                        nonTechnicalEvents: ["E-Sports"],
+                        transactionId: "SYMP002",
+                        paymentApp: "PhonePe",
+                        paymentStatus: "paid",
+                        amountPaid: 200,
+                        timestamp: serverTimestamp(),
+                        submittedAt: new Date().toISOString()
+                    },
+                    {
+                        name: "Priya Nair",
+                        phone: "8765432108",
+                        email: "priya.nair@example.com",
+                        college: "Anna University",
+                        department: "Electronics",
+                        technicalEvents: ["Ideathon", "Debugging"],
+                        nonTechnicalEvents: ["IPL Bidding"],
+                        transactionId: "SYMP003",
+                        paymentApp: "Paytm",
+                        paymentStatus: "pending",
+                        amountPaid: 200,
+                        timestamp: serverTimestamp(),
+                        submittedAt: new Date().toISOString()
+                    }
+                ];
+
+                // Sample Hackathon Submissions
+                const submissionData = [
+                    {
+                        teamName: "CodeWarriors",
+                        leaderEmail: "rahul.sharma@example.com",
+                        leaderPhone: "9876543210",
+                        problemStatement: "PS-01",
+                        presentationFileName: "CodeWarriors_PS01.pptx",
+                        finalSubmission: true,
+                        singleSubmission: true,
+                        timestamp: serverTimestamp(),
+                        submittedAt: new Date().toISOString()
+                    },
+                    {
+                        teamName: "TechInnovators",
+                        leaderEmail: "sneha.reddy@example.com",
+                        leaderPhone: "9123456789",
+                        problemStatement: "PS-02",
+                        presentationFileName: "TechInnovators_PS02.pdf",
+                        finalSubmission: true,
+                        singleSubmission: true,
+                        timestamp: serverTimestamp(),
+                        submittedAt: new Date().toISOString()
+                    }
+                ];
+
+                // Add Hackathon Registrations
+                for (const data of hackathonData) {
+                    await addDoc(collection(db, "hackathon_registrations"), data);
+                }
+
+                // Add Symposium Registrations
+                for (const data of symposiumData) {
+                    await addDoc(collection(db, "symposium_registrations"), data);
+                }
+
+                // Add Hackathon Submissions
+                for (const data of submissionData) {
+                    await addDoc(collection(db, "hackathon_submissions"), data);
+                }
+
+                status.innerHTML = '<div style="color: green; font-weight: bold;">✅ Sample data created successfully!</div>' +
+                    '<p><strong>Created:</strong></p>' +
+                    '<ul>' +
+                    '<li>3 Hackathon Registrations</li>' +
+                    '<li>3 Symposium Registrations</li>' +
+                    '<li>2 Hackathon Submissions</li>' +
+                    '</ul>' +
+                    '<p>Check your Firebase Console to view the data.</p>';
+
+            } catch (error) {
+                console.error('Error creating data:', error);
+                status.innerHTML = '<div style="color: red; font-weight: bold;">❌ Error creating data: ' + error.message + '</div>';
+            }
+        });
+    </script>
+</body>
+</html>

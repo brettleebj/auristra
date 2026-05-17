@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://www.gstatic.com https://www.googletagmanager.com 'unsafe-inline'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://*.firebaseio.com https://*.googleapis.com https://www.gstatic.com;">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="X-XSS-Protection" content="1; mode=block">
+    <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Schedule - AURISTRA'26 – Symposium 2026</title>
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="stylesheet" href="assets/css/home.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Announcement Bar -->
+    <div class="announcement-bar alert-bar" id="announcementBar">
+        <div class="announcement-wrapper">
+            <div class="announcement-track">
+                <div class="announcement-content">
+                    <div class="announcement-item highlight">
+                        <span class="announcement-label alert-label">⚠️ Alert:</span>
+                        <span class="announcement-date alert-date">Registration Slots Filling Fast!</span>
+                        <span class="announcement-label alert-label">Symposium registration last date:</span>
+                        <span class="announcement-date alert-date deadline-date">March 20</span>
+                        <span class="announcement-label alert-label">Hackathon registration last date:</span>
+                        <span class="announcement-date alert-date deadline-date">March 16</span>
+                    </div>
+                </div>
+                <div class="announcement-content">
+                    <div class="announcement-item highlight">
+                        <span class="announcement-label alert-label">⚠️ Alert:</span>
+                        <span class="announcement-date alert-date">Registration Slots Filling Fast!</span>
+                        <span class="announcement-label alert-label">Symposium registration last date:</span>
+                        <span class="announcement-date alert-date deadline-date">March 20</span>
+                        <span class="announcement-label alert-label">Hackathon registration last date:</span>
+                        <span class="announcement-date alert-date deadline-date">March 16</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        .announcement-bar.alert-bar {
+            background: linear-gradient(135deg, #00d4ff 0%, #00b4a0 50%, #00d4ff 100%) !important;
+            position: fixed !important;
+            top: 0 !important;
+            left: 0 !important;
+            right: 0 !important;
+            z-index: 1001 !important;
+            padding: 6px 0 6px 0 !important;
+            min-height: auto !important;
+            overflow: hidden !important;
+        }
+        .announcement-wrapper {
+            overflow: hidden !important;
+            width: 100% !important;
+            display: block !important;
+        }
+        .announcement-track {
+            display: flex !important;
+            width: max-content !important;
+            animation: scroll-announcement 25s linear infinite !important;
+        }
+        .announcement-bar:hover .announcement-track {
+            animation-play-state: paused !important;
+        }
+        .announcement-content {
+            display: flex !important;
+            flex-shrink: 0 !important;
+            padding-right: 60px !important;
+        }
+        .announcement-item.highlight {
+            display: flex !important;
+            flex-wrap: nowrap !important;
+            align-items: center !important;
+            gap: 8px !important;
+            flex-shrink: 0 !important;
+        }
+        .alert-label {
+            color: rgba(10, 22, 40, 0.95) !important;
+            font-weight: 600 !important;
+            font-size: 0.85rem !important;
+        }
+        .alert-date {
+            background: rgba(10, 22, 40, 0.25) !important;
+            border-color: #00f0ff !important;
+            color: #0a1628 !important;
+            text-shadow: 0 0 10px rgba(0, 240, 255, 0.3) !important;
+            font-size: 0.85rem !important;
+            padding: 3px 10px !important;
+            flex-shrink: 0 !important;
+        }
+        .deadline-date {
+            background: rgba(10, 22, 40, 0.4) !important;
+            font-size: 0.95rem !important;
+            font-weight: 700 !important;
+            box-shadow: 0 0 15px rgba(0, 212, 255, 0.5), inset 0 0 10px rgba(0, 240, 255, 0.2) !important;
+            border: 1px solid #00f0ff !important;
+            color: #0a1628 !important;
+            text-shadow: 0 0 8px rgba(0, 240, 255, 0.5) !important;
+            animation: glow-pulse 2s ease-in-out infinite !important;
+        }
+        @keyframes glow-pulse {
+            0%, 100% { box-shadow: 0 0 15px rgba(0, 212, 255, 0.5), inset 0 0 10px rgba(0, 240, 255, 0.2); }
+            50% { box-shadow: 0 0 25px rgba(0, 212, 255, 0.8), inset 0 0 15px rgba(0, 240, 255, 0.4); }
+        }
+        @keyframes scroll-announcement {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .header { top: 36px !important; }
+        .hero { padding-top: calc(120px + var(--spacing-lg)) !important; }
+        @media (max-width: 768px) {
+            .announcement-bar.alert-bar { padding: 6px 0 6px 0 !important; }
+            .announcement-track { animation: scroll-announcement-mobile 10s linear infinite !important; }
+            .announcement-content { padding-right: 50px !important; width: max-content !important; }
+            .announcement-item.highlight { gap: 8px !important; flex-wrap: nowrap !important; white-space: nowrap !important; }
+            .alert-label { font-size: 0.75rem !important; font-weight: 600 !important; white-space: nowrap !important; }
+            .alert-date { font-size: 0.8rem !important; padding: 3px 8px !important; white-space: nowrap !important; }
+            .deadline-date { font-size: 0.85rem !important; font-weight: 700 !important; padding: 4px 10px !important; letter-spacing: 0.3px !important; white-space: nowrap !important; }
+            .header { top: 38px !important; }
+            .hero { padding-top: calc(100px + var(--spacing-md)) !important; }
+        }
+        @media (max-width: 480px) {
+            .announcement-bar.alert-bar { padding: 5px 0 5px 0 !important; }
+            .announcement-track { animation: scroll-announcement-mobile 12s linear infinite !important; }
+            .announcement-content { padding-right: 40px !important; width: max-content !important; }
+            .announcement-item.highlight { gap: 5px !important; flex-wrap: nowrap !important; white-space: nowrap !important; }
+            .alert-label { font-size: 0.65rem !important; font-weight: 600 !important; white-space: nowrap !important; }
+            .alert-date { font-size: 0.7rem !important; padding: 2px 6px !important; white-space: nowrap !important; }
+            .deadline-date { font-size: 0.75rem !important; font-weight: 700 !important; padding: 3px 8px !important; letter-spacing: 0.2px !important; display: inline-block !important; white-space: nowrap !important; }
+            .header { top: 36px !important; }
+            .hero { padding-top: calc(90px + var(--spacing-sm)) !important; }
+        }
+        @keyframes scroll-announcement-mobile {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+    </style>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-inner">
+            <a href="home.html" class="header-logo">
+                <span class="logo-text">AURISTRA'<span>26</span></span>
+            </a>
+            
+            <nav class="nav-menu" id="navMenu">
+                <a href="home.html" class="nav-link">Home</a>
+                <a href="events.html" class="nav-link">Events</a>
+                <a href="hackathon.html" class="nav-link">Hackathon</a>
+                <a href="schedule.html" class="nav-link active">Schedule</a>
+                <a href="prizes.html" class="nav-link">Prizes</a>
+                <a href="facilities.html" class="nav-link">Facilities</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+                <a href="registration.html" class="nav-link nav-cta">Register</a>
+            </nav>
+            
+            <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">March 24-26, 2026 • Takshashila University</div>
+            <h1 class="hero-title">Event Schedule</h1>
+            <p class="hero-subtitle">Plan Your Symposium Experience</p>
+            <p class="hero-org">Department of Computational Engineering</p>
+            
+
+            
+            <div class="hero-cta">
+                <a href="registration.html" class="btn btn-primary">
+                    Register Now
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                </a>
+                <a href="events.html" class="btn btn-secondary">View Events</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Schedule Section -->
+    <section class="section" id="schedule">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Event Timeline</h2>
+                <p class="section-subtitle">March 24-26, 2026 at Takshashila University</p>
+            </div>
+            
+            <!-- Day 1 Schedule -->
+            <div class="schedule-day-card" style="margin-bottom: 40px;">
+                <div class="schedule-day-header">
+                    <div class="day-badge">Day 1</div>
+                    <h3>March 24, 2026</h3>
+                    <span class="venue-info">Main Campus - Phase 1, 2 & 3 Labs, Multipurpose Hall</span>
+                </div>
+                
+                <div class="timeline">
+                    <!-- 10 AM Event -->
+                    <div class="timeline-item highlight-item">
+                        <div class="timeline-time">
+                            <span class="time">10:00 AM</span>
+                            <span class="duration">Registration & Inauguration</span>
+                        </div>
+                        <div class="timeline-content">
+                            <div class="event-icon">🎉</div>
+                            <div class="event-details">
+                                <h4>Inauguration Ceremony</h4>
+                                <p>Welcome address and event inauguration</p>
+                                <span class="event-venue">📍 Multipurpose Hall</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-time">
+                            <span class="time">11 AM – 11 AM</span>
+                            <span class="event-date">24 MAR - 26 MAR</span>
+                            <span class="duration">(48 Hours)</span>
+                        </div>
+                        <div class="timeline-content">
+                            <div class="event-icon">💻</div>
+                            <div class="event-details">
+                                <h4>48 Hours Hackathon</h4>
+                                <p>Build innovative solutions to real-world problems</p>
+                                <span class="event-venue">📍 Phase 1, 2 & 3 Lab</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-time">
+                            <span class="time">10:30 – 11:00 AM</span>
+                            <span class="event-date">26 MAR</span>
+                            <span class="duration">30 Minutes</span>
+                        </div>
+                        <div class="timeline-content">
+                            <div class="event-icon">🎨</div>
+                            <div class="event-details">
+                                <h4>Image Prompting</h4>
+                                <p>Create stunning AI-generated artwork</p>
+                                <span class="event-venue">📍 Phase 3 Lab</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-time">
+                            <span class="time">11:00 AM – 12:00 PM</span>
+                            <span class="event-date">26 MAR</span>
+                            <span class="duration">1 Hour</span>
+                        </div>
+                        <div class="timeline-content">
+                            <div class="event-icon">🌐</div>
+                            <div class="event-details">
+                                <h4>Website Prompting</h4>
+                                <p>Design websites using AI prompts</p>
+                                <span class="event-venue">📍 Phase 2 Lab</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-time">
+                            <span class="time">1:00 PM – 2:00 PM</span>
+                            <span class="event-date">26 MAR</span>
+                            <span class="duration">1 Hour</span>
+                        </div>
+                        <div class="timeline-content">
+                            <div class="event-icon">🚀</div>
+                            <div class="event-details">
+                                <h4>Startup Pitch</h4>
+                                <p>Present your business ideas to investors</p>
+                                <span class="event-venue">📍 Multipurpose Hall</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-time">
+                            <span class="time">10:30 AM – 1:00 PM</span>
+                            <span class="event-date">26 MAR</span>
+                            <span class="duration">2.5 Hours</span>
+                        </div>
+                        <div class="timeline-content">
+                            <div class="event-icon">🎮</div>
+                            <div class="event-details">
+                                <h4>E-Sports</h4>
+                                <p>Competitive gaming tournament</p>
+                                <span class="event-venue">📍 Classroom & MP Hall</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-time">
+                            <span class="time">12:00 PM – 3:00 PM</span>
+                            <span class="event-date">26 MAR</span>
+                            <span class="duration">3 Hours</span>
+                        </div>
+                        <div class="timeline-content">
+                            <div class="event-icon">🏃</div>
+                            <div class="event-details">
+                                <h4>Treasure Hunt</h4>
+                                <p>Navigate through campus and solve puzzles</p>
+                                <span class="event-venue">📍 Main Block & Med College</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-time">
+                            <span class="time">10:00 AM – 12:00 PM</span>
+                            <span class="event-date">26 MAR</span>
+                            <span class="duration">2 Hours</span>
+                        </div>
+                        <div class="timeline-content">
+                            <div class="event-icon">🏏</div>
+                            <div class="event-details">
+                                <h4>IPL Bidding</h4>
+                                <p>Build your dream cricket team</p>
+                                <span class="event-venue">📍 3 Classrooms</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-time">
+                            <span class="time">1:00 PM – 3:00 PM</span>
+                            <span class="event-date">26 MAR</span>
+                            <span class="duration">2 Hours</span>
+                        </div>
+                        <div class="timeline-content">
+                            <div class="event-icon">💡</div>
+                            <div class="event-details">
+                                <h4>Ideathon</h4>
+                                <p>Brainstorm innovative ideas</p>
+                                <span class="event-venue">📍 3 Classrooms</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-time">
+                            <span class="time">1:00 PM – 2:00 PM</span>
+                            <span class="event-date">26 MAR</span>
+                            <span class="duration">1 Hour</span>
+                        </div>
+                        <div class="timeline-content">
+                            <div class="event-icon">🐛</div>
+                            <div class="event-details">
+                                <h4>Debugging</h4>
+                                <p>Find and fix bugs in code</p>
+                                <span class="event-venue">📍 —</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-time">
+                            <span class="time">2:00 – 3:00 PM</span>
+                            <span class="event-date">26 MAR</span>
+                            <span class="duration">1 Hour</span>
+                        </div>
+                        <div class="timeline-content">
+                            <div class="event-icon">🧠</div>
+                            <div class="event-details">
+                                <h4>Blind the Algorithm</h4>
+                                <p>Outsmart AI in this unique challenge</p>
+                                <span class="event-venue">📍 Multipurpose Hall</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Add additional days here as needed -->
+            
+        </div>
+    </section>
+    
+    <style>
+        /* Schedule Timeline Styles */
+        .schedule-day-card {
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.05) 0%, rgba(0, 180, 160, 0.02) 100%);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-xl);
+            padding: var(--spacing-lg);
+            max-width: 900px;
+            margin: 0 auto;
+            width: 100%;
+        }
+        
+        .schedule-day-header {
+            text-align: center;
+            margin-bottom: var(--spacing-lg);
+            padding-bottom: var(--spacing-md);
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .day-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-teal));
+            color: var(--primary-dark);
+            padding: 6px 16px;
+            border-radius: var(--radius-full);
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: var(--spacing-sm);
+        }
+        
+        .schedule-day-header h3 {
+            font-size: 1.6rem;
+            color: var(--text-primary);
+            margin-bottom: var(--spacing-xs);
+        }
+        
+        .venue-info {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+        
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 8px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(180deg, var(--accent-cyan) 0%, var(--accent-teal) 100%);
+        }
+        
+        .timeline-item {
+            position: relative;
+            padding-bottom: var(--spacing-md);
+            opacity: 0;
+            animation: fadeInUp 0.5s ease forwards;
+        }
+        
+        .timeline-item:nth-child(1) { animation-delay: 0.1s; }
+        .timeline-item:nth-child(2) { animation-delay: 0.15s; }
+        .timeline-item:nth-child(3) { animation-delay: 0.2s; }
+        .timeline-item:nth-child(4) { animation-delay: 0.25s; }
+        .timeline-item:nth-child(5) { animation-delay: 0.3s; }
+        .timeline-item:nth-child(6) { animation-delay: 0.35s; }
+        .timeline-item:nth-child(7) { animation-delay: 0.4s; }
+        .timeline-item:nth-child(8) { animation-delay: 0.45s; }
+        .timeline-item:nth-child(9) { animation-delay: 0.5s; }
+        .timeline-item:nth-child(10) { animation-delay: 0.55s; }
+        .timeline-item:nth-child(11) { animation-delay: 0.6s; }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -26px;
+            top: 8px;
+            width: 12px;
+            height: 12px;
+            background: var(--primary-dark);
+            border: 2px solid var(--accent-cyan);
+            border-radius: 50%;
+            z-index: 1;
+        }
+        
+        .timeline-item:last-child {
+            padding-bottom: 0;
+        }
+        
+        .timeline-item:hover::before {
+            background: var(--accent-cyan);
+            box-shadow: 0 0 15px var(--accent-cyan);
+        }
+        
+        .timeline-item.highlight-item::before {
+            background: var(--accent-cyan);
+            box-shadow: 0 0 15px var(--accent-cyan);
+            width: 14px;
+            height: 14px;
+            left: -27px;
+            top: 7px;
+        }
+        
+        .timeline-time {
+            margin-bottom: var(--spacing-sm);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+        
+        .timeline-time .time {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--accent-cyan);
+            background: rgba(0, 212, 255, 0.1);
+            padding: 4px 12px;
+            border-radius: var(--radius-md);
+            border: 1px solid rgba(0, 212, 255, 0.3);
+        }
+        
+        .timeline-time .duration {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+        
+        .timeline-time .event-date {
+            font-size: 0.75rem;
+            color: var(--accent-teal);
+            background: rgba(0, 180, 160, 0.15);
+            padding: 2px 8px;
+            border-radius: var(--radius-sm);
+        }
+        
+        .timeline-content {
+            background: var(--background-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-md);
+            display: flex;
+            align-items: flex-start;
+            gap: var(--spacing-md);
+            transition: all var(--transition-normal);
+        }
+        
+        .timeline-content:hover {
+            border-color: var(--accent-cyan);
+            background: var(--background-card-hover);
+            transform: translateX(5px);
+            box-shadow: 0 5px 20px rgba(0, 212, 255, 0.1);
+        }
+        
+        .highlight-item .timeline-content {
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.1) 0%, rgba(0, 180, 160, 0.05) 100%);
+            border-color: rgba(0, 212, 255, 0.4);
+        }
+        
+        .highlight-item .timeline-content:hover {
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 30px rgba(0, 212, 255, 0.2);
+        }
+        
+        .event-icon {
+            font-size: 2rem;
+            min-width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 212, 255, 0.1);
+            border-radius: var(--radius-md);
+            transition: transform var(--transition-normal);
+        }
+        
+        .timeline-content:hover .event-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+        
+        .event-details {
+            flex: 1;
+        }
+        
+        .event-details h4 {
+            font-size: 1.15rem;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+            font-weight: 600;
+        }
+        
+        .event-details p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+        }
+        
+        .event-venue {
+            display: inline-block;
+            font-size: 0.8rem;
+            color: var(--accent-teal);
+            background: rgba(0, 180, 160, 0.1);
+            padding: 3px 10px;
+            border-radius: var(--radius-full);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .timeline {
+                padding-left: 20px;
+            }
+            
+            .timeline::before {
+                left: 4px;
+            }
+            
+            .timeline-item::before {
+                left: -20px;
+                width: 10px;
+                height: 10px;
+            }
+            
+            .timeline-item.highlight-item::before {
+                left: -21px;
+                width: 12px;
+                height: 12px;
+            }
+            
+            .timeline-content {
+                flex-direction: column;
+                gap: var(--spacing-sm);
+            }
+            
+            .event-icon {
+                width: 100%;
+                height: 40px;
+            }
+            
+            .timeline-time {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 4px;
+            }
+        }
+    </style>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-section">
+                <h4>AURISTRA'26</h4>
+                <p>A National Level Technical Symposium</p>
+                <p>Department of Computational Engineering</p>
+                <p>Takshashila University</p>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <a href="events.html">Events</a>
+                <a href="schedule.html">Schedule</a>
+                <a href="registration.html">Registration</a>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Location</h4>
+                <p>Takshashila University</p>
+                <p>Tindivanam Taluk, Ongur</p>
+                <p>Tamil Nadu 604305</p>
+                <a href="https://www.google.com/maps/place/Takshashila+University,+Tindivanam+Taluk,+Ongur,+Tamil+Nadu+604305/data=!4m2!3m1!1s0x3a531501c8620677:0x57511cc958199077!17m2!4m1!1e3!18m1!1e1?utm_source=mstt_1&entry=gps&coh=192189&g_ep=CAESBjI2LjYuMRgAINeCAyqeASw5NDI2NzcyNyw5NDI5MjE5NSw5NDI5OTUzMiwxMDA3OTY0OTgsMTAwNzk3NzU3LDEwMDc5NjUzMSw5NDI4NDQ5MCw5NDI4MDU3Niw5NDIwNzM5NCw5NDIwNzUwNiw5NDIwODUwNiw5NDIxODY1Myw5NDIyOTgzOSw5NDI3NTE2OCw5NDI3OTYxOSwxMDA3OTE0ODMsMTAwNzk2MTkzQgJJTg%3D%3D&skid=2a5cadac-74b7-4f59-9ef6-1099f1d95212&g_st=aw%0A" target="_blank" rel="noopener noreferrer" class="maps-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                        <circle cx="12" cy="10" r="3"/>
+                    </svg>
+                    View on Google Maps
+                </a>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2026 AURISTRA Symposium. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Countdown Timer (only run if countdown elements exist)
+        const eventDate = new Date('March 24, 2026 10:00:00').getTime();
+        const daysEl = document.getElementById('days');
+        const hoursEl = document.getElementById('hours');
+        const minutesEl = document.getElementById('minutes');
+        const secondsEl = document.getElementById('seconds');
+        const countdownEl = document.getElementById('countdown');
+        
+        function updateCountdown() {
+            // Only proceed if countdown elements exist on this page
+            if (!daysEl || !hoursEl || !minutesEl || !secondsEl) return;
+            
+            const now = new Date().getTime();
+            const distance = eventDate - now;
+            
+            if (distance < 0) {
+                if (countdownEl) {
+                    countdownEl.innerHTML = '<p style="font-size: 1.5rem; color: var(--accent-cyan);">Event Started!</p>';
+                }
+                return;
+            }
+            
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+            
+            daysEl.textContent = days.toString().padStart(2, '0');
+            hoursEl.textContent = hours.toString().padStart(2, '0');
+            minutesEl.textContent = minutes.toString().padStart(2, '0');
+            secondsEl.textContent = seconds.toString().padStart(2, '0');
+        }
+        
+        // Only start countdown if elements exist
+        if (daysEl && hoursEl && minutesEl && secondsEl) {
+            setInterval(updateCountdown, 1000);
+            updateCountdown();
+        }
+        
+        // Mobile Menu Toggle
+        const mobileToggle = document.getElementById('mobileToggle');
+        const navMenu = document.getElementById('navMenu');
+        
+        mobileToggle.addEventListener('click', () => {
+            mobileToggle.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+        
+        // Close menu when clicking a link
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileToggle.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        });
+        
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('.header');
+            if (window.scrollY > 50) {
+                header.style.background = 'rgba(10, 22, 40, 0.98)';
+                header.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.3)';
+            } else {
+                header.style.background = 'rgba(10, 22, 40, 0.95)';
+                header.style.boxShadow = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
